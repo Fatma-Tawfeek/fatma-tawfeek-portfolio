@@ -15,9 +15,10 @@ const { t } = useI18n()
     :style="{ width: `${size}px`, height: `${size}px` }"
   >
     <picture>
-      <source srcset="/images/fatma.webp" type="image/webp" />
+      <!-- 120px file: sharp up to 2× screens at the 60px size -->
+      <source srcset="/images/fatma-120.webp" type="image/webp" />
       <img
-        src="/images/fatma.jpg"
+        src="/images/fatma-120.jpg"
         :alt="t('site.name')"
         :width="size"
         :height="size"

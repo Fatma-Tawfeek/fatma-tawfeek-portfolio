@@ -9,6 +9,13 @@ const localePath = useLocalePath()
 type Filter = 'all' | ProjectType
 const filters: Filter[] = ['all', 'shopify', 'app', 'site']
 
+// JSON-LD: BreadcrumbList (inner page)
+useSchemaOrg([
+  defineBreadcrumb({
+    itemListElement: [{ name: t('nav.home'), item: localePath('/') }, { name: t('projects.title') }],
+  }),
+])
+
 const all = useProjects()
 const active = ref<Filter>('all')
 

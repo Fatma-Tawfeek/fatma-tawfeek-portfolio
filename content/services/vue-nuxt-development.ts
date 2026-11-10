@@ -29,12 +29,14 @@ export default {
         { title: 'Launch', text: 'Final checks, speed test and launch — plus support after.' },
       ],
     },
+    // Text from content/projects.ts (aumet-pulse)
     related: {
-      label: 'recent work',
-      title: 'Al-Habib Factory',
-      text: 'A bilingual Arabic/English Nuxt site for a Saudi manufacturer, with online quote and booking flows.',
-      link: 'https://www.alhabibfactory.com/',
-      placeholder: 'Al-Habib Factory screenshot',
+      label: 'selected work',
+      title: 'Aumet Pulse',
+      text: 'B2B pharmacy platform — marketplace, ERP and POS, fully RTL. As part of the frontend team, I shipped features and led UI/UX improvements with Vue.js, TypeScript and Pinia.',
+      link: 'https://pulse.aumet.com/',
+      placeholder: 'Aumet Pulse dashboard in Arabic (right-to-left): navigation, subscription status and sales overview cards',
+      image: '/images/projects/aumet-pulse',
     },
     cta: { before: 'Need a Vue or Nuxt developer? ', em: 'Let’s talk.' },
     schema: {
@@ -72,11 +74,12 @@ export default {
       ],
     },
     related: {
-      label: 'من أعمالي الأخيرة',
-      title: 'مصنع الحبيب',
-      text: 'موقع Nuxt ثنائي اللغة (عربي/إنجليزي) لمصنع سعودي، مع نماذج لطلب عروض الأسعار والحجز أونلاين.',
-      link: 'https://www.alhabibfactory.com/',
-      placeholder: 'صورة موقع مصنع الحبيب',
+      label: 'من أعمالي',
+      title: 'Aumet Pulse',
+      text: 'منصة B2B للصيدليات تضم سوقًا إلكترونيًا ونظام ERP ونقاط بيع، بالكامل من اليمين لليسار. ضمن فريق الواجهات الأمامية، طوّرت ميزات جديدة وقُدت تحسينات الواجهة وتجربة المستخدم باستخدام Vue.js وTypeScript وPinia.',
+      link: 'https://pulse.aumet.com/',
+      placeholder: 'لوحة تحكم Aumet Pulse بالعربية: القائمة الرئيسية وحالة الاشتراك وبطاقات ملخص المبيعات',
+      image: '/images/projects/aumet-pulse',
     },
     cta: { before: 'تبحث عن مطوّرة Vue أو Nuxt؟ ', em: 'لنتحدث.' },
     schema: {

@@ -16,6 +16,11 @@ export default defineNuxtConfig({
     head: {
       // lang/dir are set per locale by @nuxtjs/i18n (see app.vue)
       meta: [{ name: 'theme-color', content: '#FCFAF6' }],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
     },
   },
 
@@ -41,8 +46,18 @@ export default defineNuxtConfig({
     strategy: 'prefix_except_default',
     detectBrowserLanguage: false,
     locales: [
-      { code: 'en', language: 'en-US', name: 'English', dir: 'ltr', file: 'en.ts' },
+      { code: 'en', language: 'en', name: 'English', dir: 'ltr', file: 'en.ts' },
       { code: 'ar', language: 'ar', name: 'العربية', dir: 'rtl', file: 'ar.ts' },
+    ],
+  },
+
+  // robots.txt: allow all crawlers, and name the search and AI crawlers explicitly (AEO / GEO, see CLAUDE.md)
+  robots: {
+    groups: [
+      {
+        userAgent: ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'],
+        allow: ['/'],
+      },
     ],
   },
 
@@ -67,10 +82,16 @@ export default defineNuxtConfig({
     ],
   },
 
+  // Cache images for 30 days (file names aren't hashed, so not "immutable"). /_nuxt/ assets are already cached for a year.
+  routeRules: {
+    '/images/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
+    '/favicon.*': { headers: { 'cache-control': 'public, max-age=2592000' } },
+  },
+
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/'],
+      routes: ['/', '/llms.txt'],
     },
   },
 })

@@ -29,13 +29,6 @@ export default {
         { title: 'Launch', text: 'Final checks, speed test, and launch — plus support after.' },
       ],
     },
-    related: {
-      label: 'rtl experience',
-      title: 'Al-Habib Factory',
-      text: 'A bilingual Arabic/English site for a Saudi manufacturer, built right-to-left with online quote and booking flows.',
-      link: 'https://www.alhabibfactory.com/',
-      placeholder: 'Arabic store screenshot',
-    },
     cta: { before: 'Ready to launch your ', em: 'Arabic store?' },
     schema: {
       name: 'Arabic & RTL Shopify Store Development',
@@ -71,13 +64,6 @@ export default {
         { title: 'تنفيذ', text: 'متجرك يُبنى على نسخة معاينة خاصة تتابعه منها أولًا بأول.' },
         { title: 'إطلاق', text: 'مراجعة نهائية واختبار للسرعة ثم الإطلاق — مع دعم بعد التسليم.' },
       ],
-    },
-    related: {
-      label: 'خبرة في التصميم من اليمين لليسار',
-      title: 'مصنع الحبيب',
-      text: 'موقع ثنائي اللغة (عربي/إنجليزي) لمصنع سعودي، مبني من اليمين لليسار مع نماذج لطلب عروض الأسعار والحجز أونلاين.',
-      link: 'https://www.alhabibfactory.com/',
-      placeholder: 'صورة متجر عربي',
     },
     cta: { before: 'جاهز لإطلاق ', em: 'متجرك العربي؟' },
     schema: {

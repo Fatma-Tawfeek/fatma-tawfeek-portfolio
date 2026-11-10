@@ -26,8 +26,9 @@ export interface ServiceContent {
     title: string
     text: string
     link: string
-    /** Placeholder text until a screenshot is set */
+    /** Image alt text, or placeholder text until a screenshot is set */
     placeholder: string
+    /** Screenshot base path without extension, e.g. '/images/projects/aumet-pulse' (.webp/.jpg + -800 made by `npm run screenshots`) */
     image?: string
   }
   /** Navy CTA band heading: plain text + light-copper italic ending */

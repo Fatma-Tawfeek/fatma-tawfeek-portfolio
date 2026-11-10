@@ -2,6 +2,11 @@
 // The rest is Arabic marketing copy written for Gulf and Egyptian clients (not literal translations), based only on
 // the facts in the English text. Owner: please review.
 export default {
+  // Site name/description per language, read by @nuxtjs/seo (og:site_name, WebSite JSON-LD)
+  nuxtSiteConfig: {
+    name: 'فاطمة توفيق',
+    description: 'مطوّرة واجهات أمامية وشوبيفاي — مواقع وتطبيقات سريعة، ومتاجر شوبيفاي تبيع.',
+  },
   site: {
     name: 'فاطمة توفيق',
     homeLabel: 'فاطمة توفيق — الرئيسية',
@@ -60,6 +65,7 @@ export default {
   },
   privacy: {
     title: 'سياسة الخصوصية',
+    breadcrumb: 'الخصوصية',
   },
   home: {
     hero: {

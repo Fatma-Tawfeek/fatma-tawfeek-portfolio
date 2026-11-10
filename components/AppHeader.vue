@@ -34,7 +34,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   <header id="top" class="wrap flex flex-wrap items-center justify-between gap-6 py-[26px]">
     <NuxtLink
       :to="localePath('/')"
-      :aria-label="t('site.homeLabel')"
       class="flex items-center gap-3 font-serif text-[22px] font-medium text-navy hover:text-navy rtl:font-ar-heading rtl:font-semibold"
     >
       <span
@@ -44,7 +43,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       >
         <span class="text-gradient-logo pe-px font-serif text-[18px] font-medium italic leading-none tracking-[-0.02em]">FT</span>
       </span>
-      <span>{{ t('site.name') }}<span class="text-copper">.</span></span>
+      <!-- Accessible name = the visible name (no aria-label, so it matches what sighted voice users read) -->
+      <span>{{ t('site.name') }}<span aria-hidden="true" class="text-copper">.</span></span>
     </NuxtLink>
 
     <nav :aria-label="t('nav.label')" class="hidden gap-9 text-[14px] font-medium lg:flex rtl:gap-8 rtl:text-[15px]">

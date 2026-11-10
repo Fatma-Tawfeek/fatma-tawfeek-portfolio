@@ -101,16 +101,24 @@ const copperButton =
         <div
           class="relative flex aspect-[16/10] min-w-0 items-center justify-center overflow-hidden rounded-[14px] border border-line bg-white text-[13px] text-muted-2 lg:flex-[1_1_460px]"
         >
-          <img
-            v-if="service.related.image"
-            :src="service.related.image"
-            :alt="service.related.placeholder"
-            width="1600"
-            height="1000"
-            loading="lazy"
-            decoding="async"
-            class="absolute inset-0 size-full object-cover"
-          />
+          <picture v-if="service.related.image">
+            <source
+              :srcset="`${service.related.image}-800.webp 800w, ${service.related.image}.webp 1600w`"
+              sizes="(min-width: 1024px) 560px, 100vw"
+              type="image/webp"
+            />
+            <img
+              :src="`${service.related.image}.jpg`"
+              :srcset="`${service.related.image}-800.jpg 800w, ${service.related.image}.jpg 1600w`"
+              sizes="(min-width: 1024px) 560px, 100vw"
+              :alt="service.related.placeholder"
+              width="1600"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 size-full object-cover"
+            />
+          </picture>
           <span v-else aria-hidden="true">[ {{ service.related.placeholder }} ]</span>
         </div>
         <div class="min-w-0 lg:flex-[1_1_360px]">

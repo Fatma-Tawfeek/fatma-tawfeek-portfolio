@@ -49,7 +49,8 @@ export default <Partial<Config>>{
         },
         muted: {
           DEFAULT: '#4A5272',
-          2: '#8089A6',
+          // was #8089A6 (design): darkened to pass WCAG AA contrast (4.5:1) on cream and sand
+          2: '#626D90',
         },
         copper: {
           DEFAULT: '#B0622C',

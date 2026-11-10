@@ -30,6 +30,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT_DIR = join(root, 'public/images/projects')
 const SOURCE_DIR = join(root, 'scripts/screenshot-sources')
 const MAX_BYTES = 150_000 // "under 150 KB"
+const SMALL_W = 800 // second, smaller size for srcset
 // Background style: --bg=grid (default) | cream | royal | lattice | sunset | damask | damaskLight (see BACKGROUNDS below)
 const BG = process.argv.find((a) => a.startsWith('--bg='))?.split('=')[1] ?? 'grid'
 
@@ -473,6 +474,10 @@ for (const p of list) {
   const framed = await frame(png, p.slug)
   const webp = await exportUnder(framed, 'webp', join(OUT, `${p.slug}.webp`))
   const jpg = await exportUnder(framed, 'jpg', join(OUT, `${p.slug}.jpg`))
+  // 800px-wide copies for phones and grid cards (srcset in components/ProjectCard.vue)
+  const small = await sharp(framed).resize(SMALL_W).png().toBuffer()
+  await exportUnder(small, 'webp', join(OUT, `${p.slug}-${SMALL_W}.webp`))
+  await exportUnder(small, 'jpg', join(OUT, `${p.slug}-${SMALL_W}.jpg`))
   report.push({ slug: p.slug, url: p.live ?? '—', source, webp: `${webp.kb} KB (q${webp.q})`, jpg: `${jpg.kb} KB (q${jpg.q})` })
   console.log(`✓ ${p.slug} — ${source}`)
 }

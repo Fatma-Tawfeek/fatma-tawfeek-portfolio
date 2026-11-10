@@ -3,10 +3,18 @@
 import { projectImage, type Project } from '~/content/projects'
 
 // compact: for the 3-column /projects grid (smaller title and tag pill from 1280px up)
-withDefaults(defineProps<{ project: Project; headingTag?: 'h2' | 'h3'; compact?: boolean }>(), {
+const props = withDefaults(defineProps<{ project: Project; headingTag?: 'h2' | 'h3'; compact?: boolean }>(), {
   headingTag: 'h3',
   compact: false,
 })
+
+const srcset = (base: string, ext: 'webp' | 'jpg') => `${base}-800.${ext} 800w, ${base}.${ext} 1600w`
+// Card width: 1 column on phones, 2 from 768px, 3 on /projects from 1280px (content max 1072px)
+const sizes = computed(() =>
+  props.compact
+    ? '(min-width: 1280px) 340px, (min-width: 768px) 50vw, 100vw'
+    : '(min-width: 1280px) 520px, (min-width: 768px) 50vw, 100vw',
+)
 const { t } = useI18n()
 </script>
 
@@ -27,9 +35,12 @@ const { t } = useI18n()
       class="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-[14px] border border-line bg-sand text-[13px] text-muted-2"
     >
       <picture v-if="project.image">
-        <source :srcset="`${projectImage(project)}.webp`" type="image/webp" />
+        <!-- 800w for phones and grid cards, 1600w for wide screens (both made by `npm run screenshots`) -->
+        <source :srcset="srcset(projectImage(project), 'webp')" :sizes="sizes" type="image/webp" />
         <img
           :src="`${projectImage(project)}.jpg`"
+          :srcset="srcset(projectImage(project), 'jpg')"
+          :sizes="sizes"
           :alt="project.alt ?? t('projects.imageAlt', { title: project.title })"
           width="1600"
           height="1000"

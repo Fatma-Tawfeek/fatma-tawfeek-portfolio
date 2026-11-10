@@ -1,5 +1,10 @@
 // UI strings (English). Locale files are .ts so untranslated Arabic strings can carry TODO(ar) comments.
 export default {
+  // Site name/description per language, read by @nuxtjs/seo (og:site_name, WebSite JSON-LD)
+  nuxtSiteConfig: {
+    name: 'Fatma Tawfeek',
+    description: 'Frontend & Shopify developer — fast web apps and Shopify stores that sell.',
+  },
   site: {
     name: 'Fatma Tawfeek',
     homeLabel: 'Fatma Tawfeek — home',
@@ -58,6 +63,7 @@ export default {
   },
   privacy: {
     title: 'Privacy Policy',
+    breadcrumb: 'privacy',
   },
   home: {
     hero: {
