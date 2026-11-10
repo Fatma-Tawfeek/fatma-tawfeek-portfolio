@@ -29,7 +29,7 @@ const footerLinks = computed(() => [
         <span v-if="i > 0" aria-hidden="true" class="hidden text-[20px] leading-none text-dot sm:inline">·</span>
         <a :href="link.href" class="inline-flex min-h-[44px] items-center gap-1 font-semibold text-navy hover:text-navy">
           <span class="border-b border-underline pb-px">{{ link.label }}</span>
-          <span aria-hidden="true" class="text-[12px] text-copper">↗</span>
+          <span aria-hidden="true" class="inline-block text-[12px] text-copper rtl:-scale-x-100">↗</span>
         </a>
       </template>
     </nav>

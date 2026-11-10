@@ -18,6 +18,15 @@
   }
   html[dir='rtl'] :is(h1, h2, h3) {
     @apply font-ar-heading;
+    /* HeroMinimalAR: Kufam 600, taller line height, no letter-spacing (overrides the English utilities) */
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  /* Emphasis words: bold copper, never italic in Arabic */
+  html[dir='rtl'] :is(h1, h2, h3) em {
+    font-style: normal;
+    font-weight: 700;
   }
 
   a {
@@ -71,5 +80,9 @@
   /* "// label" in JetBrains Mono */
   .label-code {
     @apply font-mono text-[13px] text-copper-text;
+  }
+  /* Arabic labels: IBM Plex 14px/500 (the "//" keeps JetBrains Mono, see SectionLabel.vue) */
+  html[dir='rtl'] .label-code {
+    @apply font-ar-body text-[14px] font-medium;
   }
 }

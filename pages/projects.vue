@@ -19,7 +19,7 @@ const shown = computed(() => (active.value === 'all' ? all.value : all.value.fil
 <template>
   <div>
     <section class="wrap pb-10 pt-12 sm:pt-[72px]">
-      <nav :aria-label="t('projects.breadcrumbLabel')" class="font-mono text-[13px] text-muted">
+      <nav :aria-label="t('projects.breadcrumbLabel')" class="font-mono text-[13px] text-muted rtl:font-ar-body rtl:text-[14px]">
         <NuxtLink :to="localePath('/')" class="tap-target text-muted after:-inset-x-2 hover:text-navy">{{ t('projects.breadcrumbHome') }}</NuxtLink>
         <span aria-hidden="true" class="mx-1.5 text-[#C9BB9A]">/</span>
         <span aria-current="page" class="text-copper-text">{{ t('projects.breadcrumbCurrent') }}</span>
@@ -51,7 +51,7 @@ const shown = computed(() => (active.value === 'all' ? all.value : all.value.fil
             {{ t(`projects.filters.${f}`) }} ({{ countFor(f) }})
           </button>
         </div>
-        <span aria-live="polite" class="font-mono text-[13px] text-muted">{{ t('projects.count', shown.length) }}</span>
+        <span aria-live="polite" class="font-mono text-[13px] text-muted rtl:font-ar-body rtl:text-[14px]">{{ t('projects.count', shown.length) }}</span>
       </div>
 
       <div class="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3">

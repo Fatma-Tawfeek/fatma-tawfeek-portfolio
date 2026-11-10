@@ -43,5 +43,46 @@ export default {
       areaServed: ['Worldwide'],
     },
   },
-  // TODO(ar): Arabic content for /ar/services/vue-nuxt-development
+  // Arabic: marketing copy for Gulf/Egypt (keywords: مطوّرة Vue و Nuxt). Owner: please review.
+  ar: {
+    breadcrumb: 'تطبيقات Vue وNuxt',
+    title: { before: 'واجهات Vue وNuxt سريعة — ', em: 'وسهلة التطوير.' },
+    intro:
+      'أبني واجهات Vue وNuxt للمنتجات الرقمية ولوحات التحكم والمواقع التسويقية — بكود TypeScript منظّم، جاهزة لمحركات البحث، ومبنية بطريقة تتيح لفريقك البناء عليها بسهولة.',
+    primaryCta: 'اطلب عرض سعر عبر واتساب',
+    tags: ['Vue 3', 'Nuxt', 'TypeScript', 'Pinia', 'Tailwind CSS', 'تعدد اللغات وRTL'],
+    included: {
+      title: 'ماذا أبني',
+      items: [
+        { title: 'تطبيقات ولوحات تحكم', text: 'واجهات معقّدة ونماذج وجداول بيانات تبقى سريعة.' },
+        { title: 'مواقع تسويقية', text: 'صفحات Nuxt تُعرض من الخادم، تُحمَّل بسرعة وتظهر جيدًا في نتائج البحث.' },
+        { title: 'الربط مع الـ API', text: 'ربط نظيف مع الخادم وإدارة حالة منظّمة.' },
+        { title: 'العربية وRTL', text: 'واجهات متعددة اللغات بتصميم صحيح من اليمين لليسار.' },
+        { title: 'من التصميم إلى الكود', text: 'تحويل تصميمات Figma إلى مكوّنات قابلة لإعادة الاستخدام وسهلة الاستخدام للجميع.' },
+        { title: 'كود سهل الصيانة', text: 'TypeScript وهيكلة واضحة وملاحظات يفهمها فريقك.' },
+      ],
+    },
+    process: {
+      title: 'من أول مكالمة حتى الإطلاق',
+      steps: [
+        { title: 'مكالمة', text: 'مكالمة قصيرة أفهم فيها نشاطك وأهدافك والجدول الزمني المناسب لك.' },
+        { title: 'خطة', text: 'نطاق عمل واضح وجدول زمني وسعر محدد — قبل أن نبدأ أي عمل.' },
+        { title: 'تنفيذ', text: 'تتابع العمل أولًا بأول على نسخة معاينة خاصة.' },
+        { title: 'إطلاق', text: 'مراجعة نهائية واختبار للسرعة ثم الإطلاق — مع دعم بعد التسليم.' },
+      ],
+    },
+    related: {
+      label: 'من أعمالي الأخيرة',
+      title: 'مصنع الحبيب',
+      text: 'موقع Nuxt ثنائي اللغة (عربي/إنجليزي) لمصنع سعودي، مع نماذج لطلب عروض الأسعار والحجز أونلاين.',
+      link: 'https://www.alhabibfactory.com/',
+      placeholder: 'صورة موقع مصنع الحبيب',
+    },
+    cta: { before: 'تبحث عن مطوّرة Vue أو Nuxt؟ ', em: 'لنتحدث.' },
+    schema: {
+      name: 'تطوير تطبيقات Vue وNuxt',
+      serviceType: 'تطوير الواجهات الأمامية',
+      areaServed: ['Worldwide'],
+    },
+  },
 } satisfies ServiceEntry

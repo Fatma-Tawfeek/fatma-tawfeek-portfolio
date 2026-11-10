@@ -17,8 +17,8 @@ const { t } = useI18n()
       v-if="project.soon"
       class="flex aspect-[16/10] flex-col items-center justify-center gap-2 rounded-[14px] border-[1.5px] border-dashed border-underline bg-cream px-6 text-center text-copper-text"
     >
-      <span class="font-mono text-[12px]">{{ t('projects.comingSoon') }}</span>
-      <span class="font-serif text-[22px] italic text-navy rtl:not-italic">{{ project.soonTitle }}</span>
+      <span class="font-mono text-[12px] rtl:font-ar-body rtl:text-[13px] rtl:font-medium">{{ t('projects.comingSoon') }}</span>
+      <span class="font-serif text-[22px] italic text-navy rtl:font-ar-heading rtl:font-semibold rtl:not-italic">{{ project.soonTitle }}</span>
     </div>
 
     <!-- Screenshot (placeholder until an image is set in content/projects.ts) -->
@@ -60,7 +60,7 @@ const { t } = useI18n()
         target="_blank"
         rel="noopener"
         class="tap-target flex-none text-[13px] font-semibold"
-      >{{ t('home.work.liveSite') }} <span aria-hidden="true">↗</span></a>
+      >{{ t('home.work.liveSite') }} <span aria-hidden="true" class="inline-block rtl:-scale-x-100">↗</span></a>
       <span v-else-if="project.note" class="flex-none text-[13px] text-muted-2">{{ project.note }}</span>
     </div>
     <p class="mt-2 text-muted">{{ project.description }}</p>

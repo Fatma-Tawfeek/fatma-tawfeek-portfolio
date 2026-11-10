@@ -1,4 +1,6 @@
 // UI strings (Arabic). Header, hero, marquee and WhatsApp copy come from design/HeroMinimalAR.dc.html.
+// The rest is Arabic marketing copy written for Gulf and Egyptian clients (not literal translations), based only on
+// the facts in the English text. Owner: please review.
 export default {
   site: {
     name: 'فاطمة توفيق',
@@ -12,51 +14,52 @@ export default {
     skills: 'المهارات',
     experience: 'الخبرات',
     contact: 'تواصل',
-    letsTalk: 'لنتحدث',
-    openMenu: 'Open menu', // TODO(ar)
-    closeMenu: 'Close menu', // TODO(ar)
+    letsTalk: 'ابدأ مشروعك', // was 'لنتحدث' (design) — changed by owner for a clearer call to action
+    openMenu: 'فتح القائمة',
+    closeMenu: 'إغلاق القائمة',
   },
   footer: {
-    contactLinks: 'Contact links', // TODO(ar)
-    email: 'Email', // TODO(ar)
-    privacy: 'Privacy', // TODO(ar)
-    backToTop: 'Back to top', // TODO(ar)
+    contactLinks: 'روابط التواصل',
+    email: 'البريد',
+    privacy: 'الخصوصية',
+    backToTop: 'العودة للأعلى',
   },
   whatsapp: {
     label: 'تواصل عبر واتساب',
   },
-  // TODO(ar): projects page strings — English placeholders until the Arabic copy is provided.
   projects: {
-    breadcrumbLabel: 'Breadcrumb',
-    breadcrumbHome: 'home',
-    breadcrumbCurrent: 'projects',
-    title: 'Projects',
-    intro: 'Shopify stores, web apps and websites I’ve built — with what I did on each one.',
-    filterLabel: 'Filter projects',
+    breadcrumbLabel: 'مسار التنقل',
+    breadcrumbHome: 'الرئيسية',
+    breadcrumbCurrent: 'أعمالي',
+    title: 'أعمالي',
+    intro: 'متاجر شوبيفاي ومواقع وتطبيقات ويب نفّذتها لعملاء في السعودية ومصر وخارجها — مع ما قمت به في كل مشروع.',
+    filterLabel: 'تصفية المشاريع',
     filters: {
-      all: 'All',
-      shopify: 'Shopify',
-      app: 'Web Apps',
-      site: 'Websites',
+      all: 'الكل',
+      shopify: 'شوبيفاي',
+      app: 'تطبيقات ويب',
+      site: 'مواقع',
     },
-    count: '{n} project | {n} projects',
-    comingSoon: 'coming soon',
+    count: 'عدد المشاريع: {n}',
+    comingSoon: 'قريبًا',
     stackLabel: 'التقنيات المستخدمة',
     imageAlt: 'الصفحة الرئيسية لموقع {title} داخل نافذة متصفح',
   },
-  // TODO(ar): service page labels — English placeholders until the Arabic copy is provided.
   service: {
-    breadcrumbLabel: 'Breadcrumb',
-    breadcrumbHome: 'home',
-    breadcrumbServices: 'services',
-    seeWork: 'See my work',
-    includedLabel: 'what’s included',
-    processLabel: 'how it works',
-    step: 'step {n}',
-    visitLive: 'Visit live site',
-    chatWhatsapp: 'Chat on WhatsApp',
-    // Approved trust line for the navy CTA band
-    trust: 'Working remotely with clients worldwide',
+    breadcrumbLabel: 'مسار التنقل',
+    breadcrumbHome: 'الرئيسية',
+    breadcrumbServices: 'الخدمات',
+    seeWork: 'شاهد أعمالي',
+    includedLabel: 'ماذا تشمل الخدمة',
+    processLabel: 'خطوات العمل',
+    step: 'الخطوة {n}',
+    visitLive: 'زيارة الموقع',
+    chatWhatsapp: 'تواصل عبر واتساب',
+    // Trust line for the navy CTA band (Arabic audience: Saudi/Gulf/Egypt)
+    trust: 'أعمل عن بُعد مع عملاء من السعودية ومصر وحول العالم',
+  },
+  privacy: {
+    title: 'سياسة الخصوصية',
   },
   home: {
     hero: {
@@ -81,77 +84,77 @@ export default {
       ],
     },
     services: {
-      label: 'services', // TODO(ar)
-      title: 'What I can build for you', // TODO(ar)
+      label: 'خدماتي',
+      title: 'ماذا يمكنني أن أبني لك؟',
       navLabel: 'الخدمات',
-      // TODO(ar): service titles and summaries
       items: {
         'custom-shopify-themes': {
-          title: 'Custom Shopify Themes',
-          summary: 'Fast, flexible themes with custom sections your team can edit without code.',
+          title: 'تصميم ثيمات شوبيفاي مخصّصة',
+          summary: 'ثيمات سريعة ومرنة بأقسام مخصّصة يعدّلها فريقك بنفسه دون كود.',
         },
         'arabic-rtl-shopify-stores': {
-          title: 'Arabic & RTL Shopify Stores',
-          summary: 'Bilingual stores built right-to-left from day one — for brands selling in the Gulf.',
+          title: 'متاجر شوبيفاي عربية (RTL)',
+          summary: 'متاجر ثنائية اللغة مبنية من اليمين لليسار من أول يوم — للعلامات التي تبيع في السعودية والخليج.',
         },
         'shopify-speed-optimization': {
-          title: 'Shopify Speed Optimization',
-          summary: 'Faster pages and better Core Web Vitals for the store you already have.',
+          title: 'تسريع متجر شوبيفاي',
+          summary: 'صفحات أسرع ونتائج أفضل في Core Web Vitals لمتجرك الحالي.',
         },
         'conversion-focused-ux': {
-          title: 'Conversion-focused UX',
-          summary: 'UX improvements to your product, cart and checkout pages that make it easier for customers to buy.',
+          title: 'تجربة مستخدم ترفع المبيعات',
+          summary: 'تحسينات على صفحات المنتج والسلة والدفع تجعل الشراء أسهل لعملائك.',
         },
         'vue-nuxt-development': {
-          title: 'Vue & Nuxt Web Apps',
-          summary: 'Fast, maintainable Vue and Nuxt frontends for products, dashboards and marketing sites.',
+          title: 'تطوير تطبيقات Vue وNuxt',
+          summary: 'واجهات Vue وNuxt سريعة وسهلة الصيانة للمنتجات الرقمية ولوحات التحكم والمواقع التسويقية.',
         },
       },
     },
-    // TODO(ar): everything below is the English text as a placeholder until the Arabic copy is provided.
     work: {
-      label: 'selected work',
-      title: 'Projects',
-      viewAll: 'View all projects',
-      liveSite: 'Live site',
-      screenshot: '{title} screenshot',
+      label: 'أعمال مختارة',
+      title: 'أعمالي',
+      viewAll: 'كل الأعمال',
+      liveSite: 'زيارة الموقع',
+      screenshot: 'صورة {title}',
     },
     skills: {
-      label: 'skills',
-      title: 'What I work with',
+      label: 'المهارات',
+      title: 'التقنيات التي أعمل بها',
     },
     experience: {
-      label: 'experience',
-      title: 'Where I’ve worked',
+      label: 'الخبرات',
+      title: 'أين عملت',
     },
     contact: {
-      label: 'let’s talk',
-      titleBefore: 'Have a project ',
-      titleEm: 'in mind?',
-      intro: 'Open to frontend roles and Shopify projects. I usually reply within a day.',
-      trust: 'Working remotely with clients worldwide · Cairo (UTC+2), overlapping with Europe and US mornings',
-      direct: 'You’ll work directly with me.',
-      whatsapp: 'WhatsApp',
+      label: 'تواصل معي',
+      titleBefore: 'لديك مشروع ',
+      titleEm: 'في بالك؟',
+      intro: 'متاحة لوظائف الواجهات الأمامية ومشاريع شوبيفاي. عادةً أرد خلال يوم واحد.',
+      // Trust line (Arabic audience): Cairo time is close to Riyadh and Dubai
+      trust: 'أعمل عن بُعد مع عملاء من السعودية ومصر وحول العالم · من القاهرة، وبتوقيت قريب من الخليج',
+      direct: 'ستتعامل معي مباشرة، دون وسطاء.',
+      whatsapp: 'واتساب',
     },
     form: {
-      label: 'Contact form',
-      name: 'Name',
-      namePlaceholder: 'Your name',
-      email: 'Email',
+      label: 'نموذج التواصل',
+      name: 'الاسم',
+      namePlaceholder: 'اسمك',
+      email: 'البريد الإلكتروني',
       emailPlaceholder: "you{'@'}company.com",
-      need: 'What do you need?',
+      need: 'ماذا تحتاج؟',
       needs: {
-        shopify: 'Shopify Store',
-        frontend: 'Frontend App',
-        other: 'Other',
+        shopify: 'متجر شوبيفاي',
+        frontend: 'تطبيق ويب',
+        other: 'أخرى',
       },
-      message: 'Message',
-      messagePlaceholder: 'Tell me a bit about your project…',
-      send: 'Send message',
-      sending: 'Sending…',
-      success: 'Thanks — your message was sent. I usually reply within a day.',
-      error: 'Something went wrong and your message wasn’t sent. Please try again, or email me at {email}.',
-      subject: 'New message from your portfolio',
+      message: 'رسالتك',
+      messagePlaceholder: 'أخبرني باختصار عن مشروعك…',
+      send: 'أرسل رسالتك',
+      sending: 'جارٍ الإرسال…',
+      success: 'شكرًا لك — وصلت رسالتك، وعادةً أرد خلال يوم واحد.',
+      error: 'حدث خطأ ولم تُرسل رسالتك. حاول مرة أخرى، أو راسلني على {email}.',
+      // Email subject the owner receives (kept in English)
+      subject: 'New message from your portfolio (Arabic site)',
     },
   },
 }

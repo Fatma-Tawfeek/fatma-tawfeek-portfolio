@@ -9,7 +9,7 @@ const groups = useLocalized(skills)
 <template>
   <section id="skills" class="border-y border-line bg-sand">
     <div class="wrap py-20 sm:py-24">
-      <p class="label-code">// {{ t('home.skills.label') }}</p>
+      <SectionLabel>{{ t('home.skills.label') }}</SectionLabel>
       <h2 class="mt-2.5 font-serif text-[clamp(36px,4vw,52px)] font-normal leading-[1.05] tracking-[-0.02em]">
         {{ t('home.skills.title') }}
       </h2>

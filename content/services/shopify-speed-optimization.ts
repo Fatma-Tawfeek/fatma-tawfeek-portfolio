@@ -36,5 +36,39 @@ export default {
       areaServed: ['Worldwide'],
     },
   },
-  // TODO(ar): Arabic content for /ar/services/shopify-speed-optimization
+  // Arabic: marketing copy for Gulf/Egypt (keyword: تسريع متجر شوبيفاي). Owner: please review.
+  ar: {
+    breadcrumb: 'تسريع متجر شوبيفاي',
+    title: { before: 'متجر شوبيفاي أسرع — ', em: 'وعملاء أقل يغادرون.' },
+    intro:
+      'بطء الصفحات يكلّفك مبيعات، خصوصًا على الجوال. أحدد ما يبطئ متجرك على شوبيفاي، وأعالجه، وأحسّن مؤشرات Core Web Vitals — دون أن يتغيّر شكل متجرك.',
+    primaryCta: 'اطلب فحص سرعة لمتجرك',
+    tags: ['Core Web Vitals', 'LCP · INP · CLS', 'Lighthouse', 'تحسين الصور', 'Liquid'],
+    included: {
+      title: 'ما الذي أعالجه',
+      items: [
+        { title: 'فحص السرعة', text: 'تقرير واضح بما يبطئ متجرك وسببه.' },
+        { title: 'الصور والوسائط', text: 'صيغ حديثة، أحجام مناسبة، وتحميل مؤجّل حيث يفيد.' },
+        { title: 'تنظيف التطبيقات', text: 'إزالة الأكواد والسكربتات المتبقية من تطبيقات لم تعد تستخدمها.' },
+        { title: 'كود الثيم', text: 'Liquid وCSS وJavaScript أخف، تُحمَّل فقط في الصفحات التي تحتاجها.' },
+        { title: 'Core Web Vitals', text: 'تحسين LCP وINP وCLS على صفحات متجرك الفعلية على الجوال.' },
+        { title: 'قبل وبعد', text: 'نتائج مقاسة لترى بالضبط ما الذي تغيّر.' },
+      ],
+    },
+    process: {
+      title: 'كيف يسير مشروع التسريع',
+      steps: [
+        { title: 'فحص', text: 'أختبر أهم صفحات متجرك وأحدد أكبر المشكلات.' },
+        { title: 'أولويات', text: 'تحصل على قائمة قصيرة بالإصلاحات مرتبة حسب تأثيرها.' },
+        { title: 'إصلاح', text: 'التعديلات تتم على نسخة من الثيم، وليس على متجرك المباشر أبدًا.' },
+        { title: 'قياس', text: 'أعيد الاختبار وأشاركك الأرقام قبل وبعد.' },
+      ],
+    },
+    cta: { before: 'تريد أن تعرف ما الذي ', em: 'يبطئ متجرك؟' },
+    schema: {
+      name: 'تسريع متجر شوبيفاي',
+      serviceType: 'تحسين أداء المتاجر الإلكترونية',
+      areaServed: ['Worldwide'],
+    },
+  },
 } satisfies ServiceEntry

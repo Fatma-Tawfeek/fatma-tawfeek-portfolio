@@ -93,7 +93,7 @@ const labelClass = 'mb-0.5 block text-[13px] font-medium text-muted'
           dir="ltr"
           required
           :placeholder="t('home.form.emailPlaceholder')"
-          :class="[fieldClass, 'rtl:text-right']"
+          :class="[fieldClass, 'rtl:text-end']"
         />
       </div>
     </div>

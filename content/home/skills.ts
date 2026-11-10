@@ -29,5 +29,30 @@ const en: SkillGroup[] = [
   },
 ]
 
-// TODO(ar): Arabic group titles — English is used until provided.
-export default { en }
+// Arabic: group titles and descriptive skills in Arabic; technology names stay in Latin script.
+const ar: SkillGroup[] = [
+  {
+    title: 'الواجهات الأمامية',
+    items: ['Vue.js', 'Nuxt.js', 'React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS'],
+  },
+  {
+    title: 'التجارة الإلكترونية وشوبيفاي',
+    items: [
+      'Liquid',
+      'Online Store 2.0',
+      'أقسام وبلوكات مخصّصة',
+      'Metafields',
+      'Storefront API',
+      'Hydrogen',
+      'تجربة مستخدم ترفع المبيعات',
+      'تسريع المتاجر',
+      'متاجر عربية (RTL)',
+    ],
+  },
+  {
+    title: 'الأدوات',
+    items: ['Git & GitHub', 'Vite', 'Figma', 'Chrome DevTools', 'Claude Code', 'Cursor'],
+  },
+]
+
+export default { en, ar }

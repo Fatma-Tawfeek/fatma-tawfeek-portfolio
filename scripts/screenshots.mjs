@@ -30,14 +30,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT_DIR = join(root, 'public/images/projects')
 const SOURCE_DIR = join(root, 'scripts/screenshot-sources')
 const MAX_BYTES = 150_000 // "under 150 KB"
-// Background style: --bg=cream | royal | lattice | sunset | damask | damaskLight (see BACKGROUNDS below)
-const BG = process.argv.find((a) => a.startsWith('--bg='))?.split('=')[1] ?? 'cream'
+// Background style: --bg=grid (default) | cream | royal | lattice | sunset | damask | damaskLight (see BACKGROUNDS below)
+const BG = process.argv.find((a) => a.startsWith('--bg='))?.split('=')[1] ?? 'grid'
 
 // ---- Frame geometry (final image 1600×1000, 16:10) ----
 const W = 1600
 const H = 1000
 const C = { bg: '#F8F4EE', bar: '#FCFAF6', dot: '#E2D6C6', border: '#EEE6DA', navy: '#1B2B5E' }
-const FRAME_W = 1440
+const FRAME_W = 1320 // leaves room around the window for the grid lines
 const FX = (W - FRAME_W) / 2
 const BAR_H = 40
 const MAX_SHOT_H = FRAME_W / 2 // 720: taller screenshots are cropped from the bottom
@@ -168,6 +168,25 @@ const damaskMotif = (fill, sw = 1) => `
   </g>`
 
 const BACKGROUNDS = {
+  /**
+   * Grid (default): plain cream with thin lines framing the browser window — the same motif as the
+   * lines behind the home hero title. Lines are 3px here because the image is shown at ~1/3 size on cards.
+   */
+  grid(slug, box) {
+    const gap = 50 // distance between the window edge and its frame lines
+    const line = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#E6DCCD" stroke-width="3"/>`
+    const top = box.y - gap
+    const bottom = box.y + box.h + gap
+    const left = box.x - gap
+    const right = box.x + box.w + gap
+    return {
+      shadow: { color: '#1B2B5E', opacity: 0.18 },
+      svg: `
+      <rect width="${W}" height="${H}" fill="#FAF7F2"/>
+      ${line(0, top, W, top)}${line(0, bottom, W, bottom)}
+      ${line(left, 0, left, H)}${line(right, 0, right, H)}`,
+    }
+  },
 
   /** Damask royal: gold ornaments on deep navy, half-drop repeat, darker behind the window. */
   damask(slug) {
@@ -336,13 +355,13 @@ function svg(content) {
 }
 
 async function frame(png, slug, bgName = BG) {
-  const bg = BACKGROUNDS[bgName](slug)
   // Screenshot at full window width; its height follows the image, capped at MAX_SHOT_H
   const meta = await sharp(png).metadata()
   const SHOT_H = Math.min(MAX_SHOT_H, Math.round((FRAME_W * meta.height) / meta.width))
   const FRAME_H = BAR_H + SHOT_H
   // A bit below centre: the card's tag pill (top-start of the card) sits above the window, and the shadow still fits
   const FY = Math.round((H - FRAME_H) * 0.58)
+  const bg = BACKGROUNDS[bgName](slug, { x: FX, y: FY, w: FRAME_W, h: FRAME_H })
   const dots = [0, 1, 2].map((i) => `<circle cx="${FX + 24 + i * 22}" cy="${FY + BAR_H / 2}" r="6.5" fill="${C.dot}"/>`).join('')
   const base = svg(`
     ${bg.svg}

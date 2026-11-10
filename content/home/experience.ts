@@ -29,5 +29,26 @@ const en: ExperienceItem[] = [
   },
 ]
 
-// TODO(ar): Arabic experience text — English is used until provided.
-export default { en }
+// Arabic: same facts as the English (titles, dates, companies), written for Arabic readers. Owner: please review.
+const ar: ExperienceItem[] = [
+  {
+    dates: 'أكتوبر 2025 — يونيو 2026',
+    role: 'مطوّرة واجهات أمامية (Vue.js)',
+    company: 'Aumet Inc.',
+    description: 'طوّرت ميزات جديدة وقُدت تحسينات الواجهة وتجربة المستخدم في منصة ERP ونقاط بيع (POS) لقطاع الأدوية.',
+  },
+  {
+    dates: 'أكتوبر 2022 — سبتمبر 2025',
+    role: 'مطوّرة Full-Stack (Vue.js وLaravel وWordPress)',
+    company: 'عمل حر',
+    description: 'بنيت تطبيقات ويب ومواقع لعملاء من الشركات الصغيرة والناشئة في مصر والسعودية.',
+  },
+  {
+    dates: 'أبريل 2022 — سبتمبر 2022',
+    role: 'مطوّرة PHP (Laravel وWordPress)',
+    company: 'Addicta',
+    description: 'طوّرت مواقع باستخدام WordPress وPHP وLaravel وMySQL وJavaScript، بما فيها ثيمات وإضافات مخصّصة.',
+  },
+]
+
+export default { en, ar }

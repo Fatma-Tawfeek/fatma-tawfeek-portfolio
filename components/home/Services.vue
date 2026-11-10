@@ -8,7 +8,7 @@ const localePath = useLocalePath()
 
 <template>
   <section id="services" class="wrap scroll-mt-6 pb-6 pt-20 sm:pt-28">
-    <p class="label-code">// {{ t('home.services.label') }}</p>
+    <SectionLabel>{{ t('home.services.label') }}</SectionLabel>
     <h2 class="mt-2.5 font-serif text-[clamp(36px,4vw,52px)] font-normal leading-[1.05] tracking-[-0.02em]">
       {{ t('home.services.title') }}
     </h2>
@@ -21,7 +21,7 @@ const localePath = useLocalePath()
         class="group relative flex flex-col gap-2 border-b border-line py-7 text-navy hover:text-navy lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-8 lg:gap-y-3"
       >
         <span class="font-mono text-[13px] text-copper-text lg:flex-[0_0_48px]">{{ String(i + 1).padStart(2, '0') }}</span>
-        <span class="min-w-0 pe-14 font-serif text-[clamp(24px,2.4vw,32px)] leading-[1.15] lg:flex-[1_1_320px] lg:pe-0">
+        <span class="min-w-0 pe-14 font-serif text-[clamp(24px,2.4vw,32px)] leading-[1.15] lg:flex-[1_1_320px] lg:pe-0 rtl:font-ar-heading rtl:text-[clamp(20px,1.9vw,26px)] rtl:font-semibold rtl:leading-[1.45]">
           {{ t(`home.services.items.${slug}.title`) }}
         </span>
         <span class="min-w-0 text-muted lg:flex-[1_1_320px]">{{ t(`home.services.items.${slug}.summary`) }}</span>

@@ -56,6 +56,9 @@ export default {
     // Approved trust line for the navy CTA band
     trust: 'Working remotely with clients worldwide',
   },
+  privacy: {
+    title: 'Privacy Policy',
+  },
   home: {
     hero: {
       label: 'frontend & shopify developer',

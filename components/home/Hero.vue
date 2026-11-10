@@ -8,23 +8,37 @@ const { t } = useI18n()
 <template>
   <!-- No id="top" here: the header carries it (target of "Back to top"). -->
   <section class="wrap pb-[72px] pt-14 sm:pb-[104px] sm:pt-24">
-    <p class="label-code rtl:font-ar-body rtl:text-[14px] rtl:font-medium">
-      <span dir="ltr" class="font-mono">//</span> {{ t('home.hero.label') }}
-    </p>
+    <!-- Label + title, framed by thin grid lines in the background -->
+    <div class="relative isolate">
+      <div aria-hidden="true" class="pointer-events-none absolute -inset-x-3 -inset-y-6 -z-10 sm:-inset-x-8 sm:-inset-y-9">
+        <!-- horizontal lines: full screen width (clipped by the layout) -->
+        <span class="absolute -inset-x-[100vw] top-0 h-px bg-line" />
+        <span class="absolute -inset-x-[100vw] bottom-0 h-px bg-line" />
+        <!-- vertical lines: from the top of the hero, fading out below the title -->
+        <span
+          class="absolute -bottom-16 -top-8 start-0 w-px bg-gradient-to-b from-line via-line to-transparent sm:-top-[60px]"
+        />
+        <span
+          class="absolute -bottom-16 -top-8 end-0 w-px bg-gradient-to-b from-line via-line to-transparent sm:-top-[60px]"
+        />
+      </div>
 
-    <h1
-      class="mt-[22px] max-w-[980px] font-serif text-[clamp(44px,6.4vw,92px)] font-normal leading-[1.04] tracking-[-0.025em] rtl:text-[clamp(36px,5vw,70px)] rtl:font-semibold rtl:leading-[1.35] rtl:tracking-normal"
-    >
-      {{ t('home.hero.titleBefore')
-      }}<em class="text-gradient-copper pe-[0.06em] italic rtl:pe-0 rtl:font-bold rtl:not-italic">{{ t('home.hero.titleEm') }}</em
-      ><span
-        aria-hidden="true"
-        class="ms-1 inline-block h-[0.8em] w-[3px] animate-blink bg-copper align-[-0.04em] rtl:ms-2"
-      />
-    </h1>
+      <SectionLabel>{{ t('home.hero.label') }}</SectionLabel>
+
+      <h1
+        class="mt-[22px] max-w-[980px] font-serif text-[clamp(44px,6.4vw,92px)] font-normal leading-[1.04] tracking-[-0.025em] rtl:text-[clamp(36px,5vw,70px)] rtl:font-semibold rtl:leading-[1.35] rtl:tracking-normal"
+      >
+        {{ t('home.hero.titleBefore')
+        }}<em class="text-gradient-copper pe-[0.06em] italic rtl:pe-0 rtl:font-bold rtl:not-italic">{{ t('home.hero.titleEm') }}</em
+        ><span
+          aria-hidden="true"
+          class="ms-1 inline-block h-[0.8em] w-[3px] animate-blink bg-copper align-[-0.04em] rtl:ms-2"
+        />
+      </h1>
+    </div>
 
     <!-- From 1024px up: photo + text and buttons always share one row (text shrinks instead of wrapping). -->
-    <div class="mt-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+    <div class="mt-12 flex flex-col gap-8 sm:mt-[76px] lg:flex-row lg:items-center lg:justify-between">
       <div class="flex min-w-0 max-w-[700px] items-center gap-4 lg:flex-1 rtl:max-w-[540px]">
         <AppAvatar :size="60" eager />
         <p class="max-w-[610px] text-[16px] text-muted rtl:max-w-[440px] rtl:text-[17px]">{{ t('home.hero.intro') }}</p>

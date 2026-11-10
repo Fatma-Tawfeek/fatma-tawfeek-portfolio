@@ -51,7 +51,12 @@ export const projects: Project[] = [
     note: 'Coming soon',
     description: 'A bilingual Arabic/English Shopify theme with custom sections — currently in progress.',
     stack: 'Liquid · Online Store 2.0 · RTL',
-    // TODO(ar): Arabic title/description
+    ar: {
+      title: 'متجر شوبيفاي عربي',
+      note: 'قريبًا',
+      soonTitle: 'متجر شوبيفاي قيد التنفيذ',
+      description: 'ثيم شوبيفاي ثنائي اللغة (عربي/إنجليزي) بأقسام مخصّصة — العمل عليه جارٍ حاليًا.',
+    },
   },
   {
     slug: 'aumet-pulse',
@@ -65,8 +70,11 @@ export const projects: Project[] = [
       'B2B pharmacy platform — marketplace, ERP and POS, fully RTL. As part of the frontend team, I shipped features and led UI/UX improvements.',
     stack: 'Vue.js · TypeScript · Pinia',
     featured: true,
-    ar: { alt: 'لوحة تحكم Aumet Pulse بالعربية: القائمة الرئيسية وحالة الاشتراك وبطاقات ملخص المبيعات' },
-    // TODO(ar): Arabic description
+    ar: {
+      alt: 'لوحة تحكم Aumet Pulse بالعربية: القائمة الرئيسية وحالة الاشتراك وبطاقات ملخص المبيعات',
+      description:
+        'منصة B2B للصيدليات تضم سوقًا إلكترونيًا ونظام ERP ونقاط بيع، بالكامل من اليمين لليسار. ضمن فريق الواجهات الأمامية، طوّرت ميزات جديدة وقُدت تحسينات الواجهة وتجربة المستخدم.',
+    },
   },
   {
     slug: 'al-habib-factory',
@@ -182,7 +190,6 @@ export const projects: Project[] = [
       'Website for Energy Ventures in Egypt, presenting Petronas lubricants for passenger cars and heavy-duty vehicles — with an oil finder and a workshop locator.',
     stack: 'WordPress · Elementor',
     ar: {
-      // TODO(ar): draft — please review
       title: 'إنرجي فنتشرز',
       description: 'موقع لشركة إنرجي فنتشرز في مصر، يعرض زيوت بتروناس لسيارات الركوب والمركبات الثقيلة، مع أداة لاختيار الزيت المناسب ودليل لمراكز الصيانة.',
       alt: 'الصفحة الرئيسية لموقع إنرجي فنتشرز: بانر زيوت بتروناس Mach5 مع فني في ورشة وعبوات زيت المحرك',
@@ -201,7 +208,6 @@ export const projects: Project[] = [
       'Marketing website for Benefits Hero, a cloud-based employee benefits and HR system — covering its HR features, exclusive benefits and legal services.',
     stack: 'WordPress · Elementor',
     ar: {
-      // TODO(ar): draft — please review
       title: 'Benefits Hero',
       description: 'موقع تسويقي لمنصة Benefits Hero السحابية لمزايا الموظفين والموارد البشرية، يعرض خصائص النظام والمزايا الحصرية والخدمات القانونية.',
       alt: 'الصفحة الرئيسية لموقع Benefits Hero: عنوان «قوى خارقة للموارد البشرية والموظفين» مع ثلاثة أشخاص بأقنعة أبطال خارقين',

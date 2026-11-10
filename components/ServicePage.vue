@@ -19,7 +19,7 @@ const copperButton =
   <div>
     <!-- ============ HERO ============ -->
     <section class="wrap pb-16 pt-12 sm:pb-24 sm:pt-20">
-      <nav :aria-label="t('service.breadcrumbLabel')" class="font-mono text-[13px] text-muted">
+      <nav :aria-label="t('service.breadcrumbLabel')" class="font-mono text-[13px] text-muted rtl:font-ar-body rtl:text-[14px]">
         <NuxtLink :to="localePath('/')" class="tap-target text-muted after:-inset-x-2 hover:text-navy">{{ t('service.breadcrumbHome') }}</NuxtLink>
         <span aria-hidden="true" class="mx-1.5 text-[#C9BB9A]">/</span>
         <!-- No /services index page yet: plain text as in the design -->
@@ -65,7 +65,7 @@ const copperButton =
     <!-- ============ WHAT'S INCLUDED ============ -->
     <section class="border-y border-line bg-sand">
       <div class="wrap py-20 sm:py-24">
-        <p class="label-code">// {{ t('service.includedLabel') }}</p>
+        <SectionLabel>{{ t('service.includedLabel') }}</SectionLabel>
         <h2 :class="['mt-2.5', sectionTitle]">{{ service.included.title }}</h2>
         <ul class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           <li v-for="(item, i) in service.included.items" :key="item.title" class="rounded-[14px] border border-line bg-white p-7">
@@ -79,7 +79,7 @@ const copperButton =
 
     <!-- ============ PROCESS ============ -->
     <section class="wrap py-20 sm:py-[104px]">
-      <p class="label-code">// {{ t('service.processLabel') }}</p>
+      <SectionLabel>{{ t('service.processLabel') }}</SectionLabel>
       <h2 :class="['mt-2.5', sectionTitle]">{{ service.process.title }}</h2>
       <ol class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <li
@@ -88,7 +88,7 @@ const copperButton =
           class="min-w-0 border-t-2 pt-5"
           :class="i === 0 ? 'border-copper' : 'border-line'"
         >
-          <p class="font-mono text-[12px] text-copper-text">{{ t('service.step', { n: i + 1 }) }}</p>
+          <p class="font-mono text-[12px] text-copper-text rtl:font-ar-body rtl:text-[13px] rtl:font-medium">{{ t('service.step', { n: i + 1 }) }}</p>
           <h3 class="mt-2 font-serif text-[24px] font-medium leading-[1.3]">{{ step.title }}</h3>
           <p class="mt-2 text-muted">{{ step.text }}</p>
         </li>
@@ -114,13 +114,13 @@ const copperButton =
           <span v-else aria-hidden="true">[ {{ service.related.placeholder }} ]</span>
         </div>
         <div class="min-w-0 lg:flex-[1_1_360px]">
-          <p class="label-code">// {{ service.related.label }}</p>
+          <SectionLabel>{{ service.related.label }}</SectionLabel>
           <h2 class="mt-2.5 font-serif text-[clamp(30px,3.2vw,42px)] font-normal leading-[1.1] rtl:leading-[1.35]">
             {{ service.related.title }}
           </h2>
           <p class="mt-3.5 text-muted">{{ service.related.text }}</p>
           <a :href="service.related.link" target="_blank" rel="noopener" class="tap-target mt-[18px] inline-block font-semibold">
-            {{ t('service.visitLive') }} <span aria-hidden="true">↗</span>
+            {{ t('service.visitLive') }} <span aria-hidden="true" class="inline-block rtl:-scale-x-100">↗</span>
           </a>
         </div>
       </div>

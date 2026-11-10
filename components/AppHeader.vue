@@ -42,7 +42,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         dir="ltr"
         class="relative flex size-11 flex-none items-center justify-center rounded-full bg-navy bg-gradient-navy-logo shadow-logo"
       >
-        <span class="text-gradient-logo pr-px font-serif text-[18px] font-medium italic leading-none tracking-[-0.02em]">FT</span>
+        <span class="text-gradient-logo pe-px font-serif text-[18px] font-medium italic leading-none tracking-[-0.02em]">FT</span>
       </span>
       <span>{{ t('site.name') }}<span class="text-copper">.</span></span>
     </NuxtLink>

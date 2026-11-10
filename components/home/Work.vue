@@ -12,7 +12,7 @@ const items = computed(() => all.value.filter((p: Project) => p.featured))
   <section id="work" class="wrap pb-20 pt-20 sm:pb-24 sm:pt-28">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="label-code">// {{ t('home.work.label') }}</p>
+        <SectionLabel>{{ t('home.work.label') }}</SectionLabel>
         <h2 class="mt-2.5 font-serif text-[clamp(36px,4vw,52px)] font-normal leading-[1.05] tracking-[-0.02em]">
           {{ t('home.work.title') }}
         </h2>

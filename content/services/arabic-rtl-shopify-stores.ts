@@ -43,5 +43,47 @@ export default {
       areaServed: ['Saudi Arabia', 'United Arab Emirates', 'Kuwait', 'Qatar', 'Bahrain', 'Oman', 'Worldwide'],
     },
   },
-  // TODO(ar): Arabic content for /ar/services/arabic-rtl-shopify-stores (the English page stays too).
+  // Arabic: marketing copy for Gulf/Egypt (keywords: متجر شوبيفاي عربي، مطور شوبيفاي السعودية). Owner: please review.
+  // The English page stays at /services/arabic-rtl-shopify-stores for international brands entering the Gulf.
+  ar: {
+    breadcrumb: 'متاجر شوبيفاي عربية',
+    title: { before: 'متجر شوبيفاي عربي بتجربة أصيلة لعميلك — ', em: 'ويبيع.' },
+    intro:
+      'كمطوّرة شوبيفاي، أبني متاجر شوبيفاي عربية للعلامات التي تبيع في السعودية والإمارات ودول الخليج — مصمّمة من اليمين لليسار من أول يوم، سريعة على الجوال، وسهلة الإدارة لفريقك.',
+    primaryCta: 'اطلب عرض سعر عبر واتساب',
+    tags: ['Liquid', 'Online Store 2.0', 'تصميم RTL', 'خطوط عربية', 'Core Web Vitals'],
+    included: {
+      title: 'كل ما يحتاجه متجرك العربي',
+      items: [
+        { title: 'ثيم عربي كامل (RTL)', text: 'كل الصفحات والقوائم والسلة وخطوات الدفع مبنية من اليمين لليسار — وليست قالبًا إنجليزيًا مقلوبًا.' },
+        { title: 'عربي + إنجليزي', text: 'تبديل سلس بين اللغتين مع خطوط عربية احترافية وهيكلة محتوى جاهزة للترجمة.' },
+        { title: 'طرق دفع محلية', text: 'صفحة دفع جاهزة لطرق الدفع التي يتوقعها المتسوّق في الخليج، عبر تطبيقات الدفع في شوبيفاي.' },
+        { title: 'سريع على الجوال', text: 'صور محسّنة وكود خفيف، مع فحص Core Web Vitals قبل الإطلاق.' },
+        { title: 'SEO عربي', text: 'عناوين وأوصاف وبيانات منظّمة بالعربية ليجدك عملاؤك في نتائج البحث العربية.' },
+        { title: 'سهل التعديل', text: 'أقسام مخصّصة تعيد ترتيبها وتحدّثها من محرر شوبيفاي دون كود.' },
+      ],
+    },
+    process: {
+      title: 'من أول مكالمة حتى الإطلاق',
+      steps: [
+        { title: 'مكالمة', text: 'مكالمة قصيرة أفهم فيها علامتك ومنتجاتك وأهدافك.' },
+        { title: 'خطة', text: 'نطاق عمل واضح وجدول زمني وسعر محدد — قبل أن نبدأ أي عمل.' },
+        { title: 'تنفيذ', text: 'متجرك يُبنى على نسخة معاينة خاصة تتابعه منها أولًا بأول.' },
+        { title: 'إطلاق', text: 'مراجعة نهائية واختبار للسرعة ثم الإطلاق — مع دعم بعد التسليم.' },
+      ],
+    },
+    related: {
+      label: 'خبرة في التصميم من اليمين لليسار',
+      title: 'مصنع الحبيب',
+      text: 'موقع ثنائي اللغة (عربي/إنجليزي) لمصنع سعودي، مبني من اليمين لليسار مع نماذج لطلب عروض الأسعار والحجز أونلاين.',
+      link: 'https://www.alhabibfactory.com/',
+      placeholder: 'صورة متجر عربي',
+    },
+    cta: { before: 'جاهز لإطلاق ', em: 'متجرك العربي؟' },
+    schema: {
+      name: 'تصميم متجر شوبيفاي عربي',
+      serviceType: 'تطوير متاجر شوبيفاي',
+      areaServed: ['Saudi Arabia', 'United Arab Emirates', 'Kuwait', 'Qatar', 'Bahrain', 'Oman', 'Egypt'],
+    },
+  },
 } satisfies ServiceEntry
