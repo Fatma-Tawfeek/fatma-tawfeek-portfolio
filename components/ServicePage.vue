@@ -20,7 +20,7 @@ const copperButton =
     <!-- ============ HERO ============ -->
     <section class="wrap pb-16 pt-12 sm:pb-24 sm:pt-20">
       <nav :aria-label="t('service.breadcrumbLabel')" class="font-mono text-[13px] text-muted">
-        <NuxtLink :to="localePath('/')" class="text-muted hover:text-navy">{{ t('service.breadcrumbHome') }}</NuxtLink>
+        <NuxtLink :to="localePath('/')" class="tap-target text-muted after:-inset-x-2 hover:text-navy">{{ t('service.breadcrumbHome') }}</NuxtLink>
         <span aria-hidden="true" class="mx-1.5 text-[#C9BB9A]">/</span>
         <!-- No /services index page yet: plain text as in the design -->
         <span>{{ t('service.breadcrumbServices') }}</span>
@@ -119,7 +119,7 @@ const copperButton =
             {{ service.related.title }}
           </h2>
           <p class="mt-3.5 text-muted">{{ service.related.text }}</p>
-          <a :href="service.related.link" target="_blank" rel="noopener" class="mt-[18px] inline-block font-semibold">
+          <a :href="service.related.link" target="_blank" rel="noopener" class="tap-target mt-[18px] inline-block font-semibold">
             {{ t('service.visitLive') }} <span aria-hidden="true">↗</span>
           </a>
         </div>

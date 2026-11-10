@@ -47,7 +47,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       <span>{{ t('site.name') }}<span class="text-copper">.</span></span>
     </NuxtLink>
 
-    <nav :aria-label="t('nav.label')" class="hidden gap-9 text-[14px] font-medium md:flex rtl:gap-8 rtl:text-[15px]">
+    <nav :aria-label="t('nav.label')" class="hidden gap-9 text-[14px] font-medium lg:flex rtl:gap-8 rtl:text-[15px]">
       <NuxtLink
         v-for="item in navItems"
         :key="item.hash"
@@ -63,20 +63,20 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         :to="switchLocalePath(otherLocale)"
         :lang="otherLocale"
         :hreflang="otherLocale"
-        class="font-semibold text-muted hover:text-muted"
+        class="tap-target font-semibold text-muted after:-inset-x-[17px] hover:text-muted"
         :class="{ 'font-sans': isAr }"
       >
         {{ isAr ? 'EN' : 'ع' }}
       </NuxtLink>
       <NuxtLink
         :to="homeAnchor('#contact')"
-        class="hidden min-h-[42px] items-center rounded-full bg-copper bg-gradient-copper px-5 font-semibold text-white hover:text-white sm:inline-flex rtl:px-[22px]"
+        class="hidden min-h-11 items-center lg:min-h-[42px] rounded-full bg-copper bg-gradient-copper px-5 font-semibold text-white hover:text-white sm:inline-flex rtl:px-[22px]"
       >
         {{ t('nav.letsTalk') }}
       </NuxtLink>
       <button
         type="button"
-        class="flex size-11 items-center justify-center rounded-full border border-line-strong text-navy md:hidden"
+        class="flex size-11 items-center justify-center rounded-full border border-line-strong text-navy lg:hidden"
         :aria-expanded="menuOpen"
         aria-controls="mobile-menu"
         :aria-label="menuOpen ? t('nav.closeMenu') : t('nav.openMenu')"
@@ -89,8 +89,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       </button>
     </div>
 
-    <!-- Mobile menu (< 768px). Not in the desktop-only design; uses the same tokens. -->
-    <div v-show="menuOpen" id="mobile-menu" class="basis-full md:hidden">
+    <!-- Mobile/tablet menu (< 1024px). Not in the desktop-only design; uses the same tokens. -->
+    <div v-show="menuOpen" id="mobile-menu" class="basis-full lg:hidden">
       <nav :aria-label="t('nav.label')" class="flex flex-col border-t border-line">
         <NuxtLink
           v-for="item in navItems"

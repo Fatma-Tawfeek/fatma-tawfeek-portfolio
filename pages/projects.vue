@@ -20,7 +20,7 @@ const shown = computed(() => (active.value === 'all' ? all.value : all.value.fil
   <div>
     <section class="wrap pb-10 pt-12 sm:pt-[72px]">
       <nav :aria-label="t('projects.breadcrumbLabel')" class="font-mono text-[13px] text-muted">
-        <NuxtLink :to="localePath('/')" class="text-muted hover:text-navy">{{ t('projects.breadcrumbHome') }}</NuxtLink>
+        <NuxtLink :to="localePath('/')" class="tap-target text-muted after:-inset-x-2 hover:text-navy">{{ t('projects.breadcrumbHome') }}</NuxtLink>
         <span aria-hidden="true" class="mx-1.5 text-[#C9BB9A]">/</span>
         <span aria-current="page" class="text-copper-text">{{ t('projects.breadcrumbCurrent') }}</span>
       </nav>
@@ -40,7 +40,7 @@ const shown = computed(() => (active.value === 'all' ? all.value : all.value.fil
             :key="f"
             type="button"
             :aria-pressed="active === f"
-            class="min-h-10 cursor-pointer rounded-full border px-[18px] text-[14px] font-semibold transition-colors"
+            class="min-h-11 cursor-pointer lg:min-h-10 rounded-full border px-[18px] text-[14px] font-semibold transition-colors"
             :class="
               active === f
                 ? 'border-navy bg-navy text-cream'

@@ -48,7 +48,7 @@ const { t } = useI18n()
         :href="project.live"
         target="_blank"
         rel="noopener"
-        class="flex-none text-[13px] font-semibold"
+        class="tap-target flex-none text-[13px] font-semibold"
       >{{ t('home.work.liveSite') }} <span aria-hidden="true">↗</span></a>
       <span v-else-if="project.note" class="flex-none text-[13px] text-muted-2">{{ project.note }}</span>
     </div>

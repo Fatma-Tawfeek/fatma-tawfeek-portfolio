@@ -18,17 +18,17 @@ const localePath = useLocalePath()
         v-for="(slug, i) in serviceSlugs"
         :key="slug"
         :to="localePath(`/services/${slug}`)"
-        class="group relative flex flex-col gap-2 border-b border-line py-7 text-navy hover:text-navy sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-3"
+        class="group relative flex flex-col gap-2 border-b border-line py-7 text-navy hover:text-navy lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-8 lg:gap-y-3"
       >
-        <span class="font-mono text-[13px] text-copper-text sm:flex-[0_0_48px]">{{ String(i + 1).padStart(2, '0') }}</span>
-        <span class="min-w-0 pe-14 font-serif text-[clamp(24px,2.4vw,32px)] leading-[1.15] sm:flex-[1_1_320px] sm:pe-0">
+        <span class="font-mono text-[13px] text-copper-text lg:flex-[0_0_48px]">{{ String(i + 1).padStart(2, '0') }}</span>
+        <span class="min-w-0 pe-14 font-serif text-[clamp(24px,2.4vw,32px)] leading-[1.15] lg:flex-[1_1_320px] lg:pe-0">
           {{ t(`home.services.items.${slug}.title`) }}
         </span>
-        <span class="min-w-0 text-muted sm:flex-[1_1_320px]">{{ t(`home.services.items.${slug}.summary`) }}</span>
+        <span class="min-w-0 text-muted lg:flex-[1_1_320px]">{{ t(`home.services.items.${slug}.summary`) }}</span>
         <!-- Arrow: top-end corner on mobile, end of the row on desktop -->
         <span
           aria-hidden="true"
-          class="absolute end-0 top-7 flex size-11 flex-none items-center justify-center rounded-full border border-line-strong text-[18px] text-copper sm:static"
+          class="absolute end-0 top-7 flex size-11 flex-none items-center justify-center rounded-full border border-line-strong text-[18px] text-copper lg:static"
         >
           <span class="inline-block rtl:-scale-x-100">→</span>
         </span>

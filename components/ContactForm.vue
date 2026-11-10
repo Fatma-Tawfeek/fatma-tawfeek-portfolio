@@ -106,7 +106,7 @@ const labelClass = 'mb-0.5 block text-[13px] font-medium text-muted'
           :key="key"
           type="button"
           :aria-pressed="need === key"
-          class="min-h-9 cursor-pointer rounded-full border bg-transparent px-4 text-[13px] font-semibold transition-colors"
+          class="min-h-11 cursor-pointer lg:min-h-9 rounded-full border bg-transparent px-4 text-[13px] font-semibold transition-colors"
           :class="need === key ? 'border-navy text-navy' : 'border-line-strong text-muted hover:border-navy/40'"
           @click="need = key"
         >

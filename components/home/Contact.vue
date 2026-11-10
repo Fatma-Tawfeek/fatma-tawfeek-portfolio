@@ -29,10 +29,10 @@ const social = computed(() => [
         </div>
 
         <div class="mt-5 flex flex-col gap-2.5 text-[15px]">
-          <a :href="links.email" class="self-start font-semibold text-navy hover:text-navy">{{ links.emailAddress }}</a>
-          <ul class="flex flex-wrap gap-x-5 gap-y-1.5 text-[14px]">
+          <a :href="links.email" class="tap-target self-start font-semibold text-navy hover:text-navy">{{ links.emailAddress }}</a>
+          <ul class="flex flex-wrap gap-x-5 gap-y-3 text-[14px]">
             <li v-for="l in social" :key="l.href">
-              <a :href="l.href" target="_blank" rel="noopener">{{ l.label }} <span aria-hidden="true">↗</span></a>
+              <a :href="l.href" target="_blank" rel="noopener" class="tap-target">{{ l.label }} <span aria-hidden="true">↗</span></a>
             </li>
           </ul>
         </div>

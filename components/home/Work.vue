@@ -19,7 +19,7 @@ const items = computed(() => all.value.filter((p: Project) => p.featured))
       </div>
       <NuxtLink
         :to="localePath('/projects')"
-        class="border-b border-underline pb-0.5 text-[14px] font-semibold text-navy hover:text-navy"
+        class="tap-target border-b border-underline pb-0.5 text-[14px] font-semibold text-navy hover:text-navy"
       >
         {{ t('home.work.viewAll') }}
         <span aria-hidden="true" class="inline-block text-copper rtl:-scale-x-100">→</span>

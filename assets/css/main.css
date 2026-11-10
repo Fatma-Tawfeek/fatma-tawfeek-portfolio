@@ -58,6 +58,16 @@
     @apply mx-auto box-border w-full max-w-content px-gutter-sm sm:px-gutter;
   }
 
+  /* Small text links: invisible hit area of at least 44×44px (touch), without changing the layout */
+  .tap-target {
+    @apply relative;
+  }
+  .tap-target::after {
+    content: '';
+    position: absolute;
+    inset: min(0px, calc((100% - 44px) / 2)) -4px;
+  }
+
   /* "// label" in JetBrains Mono */
   .label-code {
     @apply font-mono text-[13px] text-copper-text;
