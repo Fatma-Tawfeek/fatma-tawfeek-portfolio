@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scrollbar-color: #B0622C #F8F4EE;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 bg-cream font-sans text-[15px] leading-[1.65] text-navy antialiased;
+  }
+
+  /* Arabic: IBM Plex Sans Arabic body, Kufam headings (see HeroMinimalAR.dc.html) */
+  html[dir='rtl'] body {
+    @apply font-ar-body text-base leading-[1.8];
+  }
+  html[dir='rtl'] :is(h1, h2, h3) {
+    @apply font-ar-heading;
+  }
+
+  a {
+    @apply text-copper-text no-underline;
+  }
+  a:hover {
+    @apply text-copper-dark;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F8F4EE;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    border: 2px solid #F8F4EE;
+    background: linear-gradient(180deg, #8E4A1E 0%, #B0622C 45%, #E08A55 75%, #F4B48A 100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Content container: max 1200px, 64px sides desktop / 20px mobile */
+  .wrap {
+    @apply mx-auto box-border w-full max-w-content px-gutter-sm sm:px-gutter;
+  }
+
+  /* "// label" in JetBrains Mono */
+  .label-code {
+    @apply font-mono text-[13px] text-copper-text;
+  }
+}
