@@ -64,7 +64,7 @@ export default <Partial<Config>>{
         'input-line': '#D9CCBA', // form input underline
         underline: '#D9C2A8', // text-link underline
         dot: '#C9B39A', // footer "·" separators
-        avatar: '#E1E8F6', // avatar placeholder background
+        'avatar-bg': '#E1E8F6', // avatar placeholder background (not 'avatar': that name clashed with shadow-avatar)
         success: '#3F8F5A', // "open to work" dot
       },
       backgroundImage: Object.fromEntries(
@@ -87,9 +87,9 @@ export default <Partial<Config>>{
       boxShadow: {
         // FT logo: cream gap + copper ring + soft drop
         logo: '0 0 0 2px #FCFAF6, 0 0 0 3.5px #B0622C, 0 8px 18px -8px rgba(27,43,94,0.55)',
-        // Avatar: cream gap + copper ring
-        avatar: '0 0 0 2px #FCFAF6, 0 0 0 4px #B0622C',
-        'avatar-sand': '0 0 0 2px #F8F4EE, 0 0 0 4px #B0622C',
+        // Avatar: same ring as the logo (cream gap + copper ring + soft drop)
+        avatar: '0 0 0 2px #FCFAF6, 0 0 0 3.5px #B0622C, 0 8px 18px -8px rgba(27,43,94,0.55)',
+        'avatar-sand': '0 0 0 2px #F8F4EE, 0 0 0 3.5px #B0622C, 0 8px 18px -8px rgba(27,43,94,0.55)',
         // Floating WhatsApp button
         float: '0 14px 30px -14px rgba(27,43,94,0.45)',
       },
