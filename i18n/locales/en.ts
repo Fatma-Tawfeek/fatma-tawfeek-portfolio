@@ -24,6 +24,22 @@ export default {
   whatsapp: {
     label: 'Chat on WhatsApp',
   },
+  projects: {
+    breadcrumbLabel: 'Breadcrumb',
+    breadcrumbHome: 'home',
+    breadcrumbCurrent: 'projects',
+    title: 'Projects',
+    intro: 'Shopify stores, web apps and websites I’ve built — with what I did on each one.',
+    filterLabel: 'Filter projects',
+    filters: {
+      all: 'All',
+      shopify: 'Shopify',
+      app: 'Web Apps',
+      site: 'Websites',
+    },
+    count: '{n} project | {n} projects',
+    comingSoon: 'coming soon',
+  },
   home: {
     hero: {
       label: 'frontend & shopify developer',
