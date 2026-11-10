@@ -1,0 +1,45 @@
+// Shape of one service page (rendered by components/ServicePage.vue).
+// Text must come from the approved designs — don't invent results, clients or numbers.
+
+export interface TitledText {
+  title: string
+  text: string
+}
+
+export interface ServiceContent {
+  /** Last breadcrumb segment, lowercase like the design: 'custom shopify themes' */
+  breadcrumb: string
+  /** h1: plain text + copper italic ending */
+  title: { before: string; em: string }
+  /** First paragraph under the h1: answers "who does what, for whom, where" (AEO) */
+  intro: string
+  /** Hero button label (links to WhatsApp) */
+  primaryCta: string
+  tags: string[]
+  /** "// what's included" — exactly 6 cards */
+  included: { title: string; items: TitledText[] }
+  /** "// how it works" — exactly 4 steps */
+  process: { title: string; steps: TitledText[] }
+  /** Optional "related work" band */
+  related?: {
+    label: string
+    title: string
+    text: string
+    link: string
+    /** Placeholder text until a screenshot is set */
+    placeholder: string
+    image?: string
+  }
+  /** Navy CTA band heading: plain text + light-copper italic ending */
+  cta: { before: string; em: string }
+  /** schema.org Service data (the description comes from content/seo) */
+  schema: { name: string; serviceType: string; areaServed: string[] }
+  // TODO(price): add e.g. `price?: string` ("Starting from $X", USD) when the owner provides prices.
+  // Nothing price-related is shown on the site until then.
+}
+
+/** One content file per page: English required, Arabic optional (falls back to English, TODO(ar)). */
+export interface ServiceEntry {
+  en: ServiceContent
+  ar?: ServiceContent
+}

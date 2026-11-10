@@ -1,21 +1,50 @@
 <script setup lang="ts">
-// TODO(step 6): replace with the ServicePage layout + content/services/<slug>.ts.
-// Stub so home links resolve (incl. /ar/services/...) and prerendering doesn't 404.
-import { serviceSlugs, type ServiceSlug } from '~/content/services'
+// /services/<slug> — one template for every service page (and future niche pages).
+// Content: content/services/<slug>.ts · title/description: content/seo/<locale>.ts
+import { servicePages, isServicePage } from '~/content/services'
 
 const route = useRoute()
-const slug = route.params.slug as ServiceSlug
-if (!serviceSlugs.includes(slug)) {
+const slug = String(route.params.slug)
+if (!isServicePage(slug)) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
-usePageSeo(slug)
+
+const seo = usePageSeo(slug)
+const service = useLocalized(servicePages[slug])
+
+// JSON-LD: Service + BreadcrumbList
 const { t } = useI18n()
+const localePath = useLocalePath()
+const site = useSiteConfig()
+const absolute = (path: string) => new URL(path, site.url).href
+
+useSchemaOrg([
+  defineBreadcrumb({
+    itemListElement: [
+      { name: t('nav.home'), item: localePath('/') },
+      { name: () => service.value.schema.name },
+    ],
+  }),
+  {
+    '@type': 'Service',
+    '@id': () => `${absolute(route.path)}#service`,
+    name: () => service.value.schema.name,
+    serviceType: () => service.value.schema.serviceType,
+    description: () => seo.value.description,
+    url: () => absolute(route.path),
+    provider: {
+      '@type': 'Person',
+      name: 'Fatma Tawfeek',
+      jobTitle: 'Frontend & Shopify Developer',
+      url: absolute(localePath('/')),
+    },
+    areaServed: () =>
+      service.value.schema.areaServed.map((name: string) => (name === 'Worldwide' ? name : { '@type': 'Country', name })),
+    // TODO(price): add `offers: { '@type': 'Offer', priceCurrency: 'USD', price: … }` once prices are set.
+  },
+])
 </script>
 
 <template>
-  <section class="wrap py-24">
-    <h1 class="font-serif text-[clamp(36px,4vw,52px)] font-normal leading-[1.05] tracking-[-0.02em]">
-      {{ t(`home.services.items.${slug}.title`) }}
-    </h1>
-  </section>
+  <ServicePage :service="service" />
 </template>

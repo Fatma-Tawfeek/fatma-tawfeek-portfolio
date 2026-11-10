@@ -5,6 +5,7 @@ export default {
     homeLabel: 'Fatma Tawfeek — home',
   },
   nav: {
+    home: 'Home',
     label: 'Primary',
     services: 'Services',
     work: 'Work',
@@ -39,6 +40,19 @@ export default {
     },
     count: '{n} project | {n} projects',
     comingSoon: 'coming soon',
+  },
+  service: {
+    breadcrumbLabel: 'Breadcrumb',
+    breadcrumbHome: 'home',
+    breadcrumbServices: 'services',
+    seeWork: 'See my work',
+    includedLabel: 'what’s included',
+    processLabel: 'how it works',
+    step: 'step {n}',
+    visitLive: 'Visit live site',
+    chatWhatsapp: 'Chat on WhatsApp',
+    // Approved trust line for the navy CTA band
+    trust: 'Working remotely with clients worldwide',
   },
   home: {
     hero: {

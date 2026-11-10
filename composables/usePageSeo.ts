@@ -17,4 +17,5 @@ export function usePageSeo(key: SeoPageKey) {
     ogTitle: () => page.value.title,
     ogDescription: () => page.value.description,
   })
+  return page
 }

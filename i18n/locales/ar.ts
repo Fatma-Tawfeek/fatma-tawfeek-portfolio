@@ -5,6 +5,7 @@ export default {
     homeLabel: 'فاطمة توفيق — الرئيسية',
   },
   nav: {
+    home: 'الرئيسية',
     label: 'القائمة الرئيسية',
     services: 'الخدمات',
     work: 'الأعمال',
@@ -40,6 +41,20 @@ export default {
     },
     count: '{n} project | {n} projects',
     comingSoon: 'coming soon',
+  },
+  // TODO(ar): service page labels — English placeholders until the Arabic copy is provided.
+  service: {
+    breadcrumbLabel: 'Breadcrumb',
+    breadcrumbHome: 'home',
+    breadcrumbServices: 'services',
+    seeWork: 'See my work',
+    includedLabel: 'what’s included',
+    processLabel: 'how it works',
+    step: 'step {n}',
+    visitLive: 'Visit live site',
+    chatWhatsapp: 'Chat on WhatsApp',
+    // Approved trust line for the navy CTA band
+    trust: 'Working remotely with clients worldwide',
   },
   home: {
     hero: {
