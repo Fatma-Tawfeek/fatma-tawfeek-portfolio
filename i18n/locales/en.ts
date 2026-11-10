@@ -40,6 +40,8 @@ export default {
     },
     count: '{n} project | {n} projects',
     comingSoon: 'coming soon',
+    stackLabel: 'Technologies used',
+    imageAlt: 'Homepage of the {title} website, shown in a browser window',
   },
   service: {
     breadcrumbLabel: 'Breadcrumb',

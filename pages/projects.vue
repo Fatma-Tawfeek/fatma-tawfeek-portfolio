@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // /projects — design/Projects.dc.html. Project data lives in content/projects.ts.
-import projects, { type Project, type ProjectType } from '~/content/projects'
+import type { Project, ProjectType } from '~/content/projects'
 
 usePageSeo('projects')
 const { t } = useI18n()
@@ -9,7 +9,7 @@ const localePath = useLocalePath()
 type Filter = 'all' | ProjectType
 const filters: Filter[] = ['all', 'shopify', 'app', 'site']
 
-const all = useLocalized(projects)
+const all = useProjects()
 const active = ref<Filter>('all')
 
 const countFor = (f: Filter) => (f === 'all' ? all.value.length : all.value.filter((p: Project) => p.type === f).length)
@@ -54,8 +54,8 @@ const shown = computed(() => (active.value === 'all' ? all.value : all.value.fil
         <span aria-live="polite" class="font-mono text-[13px] text-muted">{{ t('projects.count', shown.length) }}</span>
       </div>
 
-      <div class="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
-        <ProjectCard v-for="p in shown" :key="p.slug" :project="p" heading-tag="h2" />
+      <div class="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
+        <ProjectCard v-for="p in shown" :key="p.slug" :project="p" heading-tag="h2" compact />
       </div>
     </section>
   </div>

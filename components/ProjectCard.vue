@@ -1,8 +1,12 @@
 <script setup lang="ts">
 // Project card shared by the home "Selected work" grid and /projects (design/Projects.dc.html).
-import type { Project } from '~/content/projects'
+import { projectImage, type Project } from '~/content/projects'
 
-withDefaults(defineProps<{ project: Project; headingTag?: 'h2' | 'h3' }>(), { headingTag: 'h3' })
+// compact: for the 3-column /projects grid (smaller title and tag pill from 1280px up)
+withDefaults(defineProps<{ project: Project; headingTag?: 'h2' | 'h3'; compact?: boolean }>(), {
+  headingTag: 'h3',
+  compact: false,
+})
 const { t } = useI18n()
 </script>
 
@@ -22,25 +26,32 @@ const { t } = useI18n()
       v-else
       class="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-[14px] border border-line bg-sand text-[13px] text-muted-2"
     >
-      <img
-        v-if="project.image"
-        :src="project.image"
-        :alt="t('home.work.screenshot', { title: project.title })"
-        width="1600"
-        height="1000"
-        loading="lazy"
-        decoding="async"
-        class="absolute inset-0 size-full object-cover"
-      />
+      <picture v-if="project.image">
+        <source :srcset="`${projectImage(project)}.webp`" type="image/webp" />
+        <img
+          :src="`${projectImage(project)}.jpg`"
+          :alt="project.alt ?? t('projects.imageAlt', { title: project.title })"
+          width="1600"
+          height="1000"
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 size-full object-cover"
+        />
+      </picture>
       <span v-else aria-hidden="true">[ {{ t('home.work.screenshot', { title: project.title }) }} ]</span>
       <span
         dir="ltr"
         class="absolute start-3.5 top-3.5 rounded-full border border-line bg-white px-2.5 py-1 font-mono text-[11px] text-navy"
+        :class="{ 'xl:start-2.5 xl:top-2.5 xl:px-2 xl:py-0.5 xl:text-[10px]': compact }"
       >{{ project.tag }}</span>
     </div>
 
     <div class="mt-5 flex items-baseline justify-between gap-3">
-      <component :is="headingTag" class="font-serif text-[26px] font-medium leading-[1.3] text-navy">
+      <component
+        :is="headingTag"
+        class="font-serif text-[26px] font-medium leading-[1.3] text-navy"
+        :class="{ 'xl:text-[22px]': compact }"
+      >
         {{ project.title }}
       </component>
       <a
@@ -53,6 +64,16 @@ const { t } = useI18n()
       <span v-else-if="project.note" class="flex-none text-[13px] text-muted-2">{{ project.note }}</span>
     </div>
     <p class="mt-2 text-muted">{{ project.description }}</p>
-    <p class="mt-3 font-mono text-[12px] text-muted" dir="ltr">{{ project.stack }}</p>
+    <!-- Tech stack as small tags so it stands apart from the description -->
+    <ul class="mt-3.5 flex flex-wrap gap-1.5" :aria-label="t('projects.stackLabel')">
+      <li
+        v-for="tech in project.stack.split(' · ')"
+        :key="tech"
+        dir="ltr"
+        class="rounded-full border border-line-strong bg-sand px-2.5 py-0.5 font-mono text-[11.5px] font-medium leading-[1.7] text-navy"
+      >
+        {{ tech }}
+      </li>
+    </ul>
   </article>
 </template>

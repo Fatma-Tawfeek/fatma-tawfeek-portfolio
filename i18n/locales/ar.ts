@@ -41,6 +41,8 @@ export default {
     },
     count: '{n} project | {n} projects',
     comingSoon: 'coming soon',
+    stackLabel: 'التقنيات المستخدمة',
+    imageAlt: 'الصفحة الرئيسية لموقع {title} داخل نافذة متصفح',
   },
   // TODO(ar): service page labels — English placeholders until the Arabic copy is provided.
   service: {

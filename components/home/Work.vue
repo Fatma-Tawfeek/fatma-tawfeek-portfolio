@@ -1,10 +1,10 @@
 <script setup lang="ts">
 // "// selected work" from design/MinimalNavy.dc.html.
-import projects, { type Project } from '~/content/projects'
+import type { Project } from '~/content/projects'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
-const all = useLocalized(projects)
+const all = useProjects()
 const items = computed(() => all.value.filter((p: Project) => p.featured))
 </script>
 

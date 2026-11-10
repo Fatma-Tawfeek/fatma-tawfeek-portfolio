@@ -8,7 +8,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "devDependencies": {
     "@nuxt/fonts": "^1.2.0",
@@ -23,6 +24,8 @@
     "nuxt-schema-org": "^6.4.3",
     "nuxt-seo-utils": "^8.6.1",
     "nuxt-site-config": "^4.2.3",
+    "playwright": "^1.65.0",
+    "sharp": "^0.35.5",
     "tailwindcss": "^3.4.19",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"
