@@ -5,7 +5,16 @@ import type { UserConfig } from 'vite'
 // The site's public URL, in ONE place. Canonical URLs, hreflang, sitemap, robots.txt, OG images, JSON-LD and
 // /llms.txt all read it (through site config). Set NUXT_PUBLIC_SITE_URL in .env and in Cloudflare Pages
 // (e.g. https://yourdomain.com, no trailing slash). The site is static, so it's read at build time.
-const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || 'https://example.com').replace(/\/+$/, '')
+// No fallback domain: `build`/`generate` fail if it's missing, so a placeholder URL can never ship.
+// `nuxi dev` (and `prepare` on npm install) use localhost when it isn't set.
+const isProductionBuild = process.argv.some(arg => arg === 'build' || arg === 'generate')
+const envSiteUrl = process.env.NUXT_PUBLIC_SITE_URL?.trim()
+if (isProductionBuild && !envSiteUrl) {
+  throw new Error(
+    'NUXT_PUBLIC_SITE_URL is not set. Set it (e.g. https://yourdomain.com) in .env or in Cloudflare Pages → Settings → Variables and Secrets, for the Production environment.',
+  )
+}
+const siteUrl = (envSiteUrl || 'http://localhost:3000').replace(/\/+$/, '')
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
