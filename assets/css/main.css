@@ -16,7 +16,11 @@
   html[dir='rtl'] body {
     @apply font-ar-body text-base leading-[1.8];
   }
-  html[dir='rtl'] :is(h1, h2, h3) {
+  /* Selectors written out in full: the production CSS minifier turns `html[dir='rtl'] :is(h1, h2, h3)` into
+     `html[dir=rtl]:is(h1,h2,h3)` (no space), which matches nothing, so headings fell back to Playfair. */
+  html[dir='rtl'] h1,
+  html[dir='rtl'] h2,
+  html[dir='rtl'] h3 {
     @apply font-ar-heading;
     /* HeroMinimalAR: Kufam 600, taller line height, no letter-spacing (overrides the English utilities) */
     font-weight: 600;
@@ -24,7 +28,9 @@
     letter-spacing: 0;
   }
   /* Emphasis words: bold copper, never italic in Arabic */
-  html[dir='rtl'] :is(h1, h2, h3) em {
+  html[dir='rtl'] h1 em,
+  html[dir='rtl'] h2 em,
+  html[dir='rtl'] h3 em {
     font-style: normal;
     font-weight: 700;
   }
