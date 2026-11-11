@@ -63,6 +63,19 @@ export default {
     // Trust line for the navy CTA band (Arabic audience: Saudi/Gulf/Egypt)
     trust: 'أعمل عن بُعد مع عملاء من السعودية ومصر وحول العالم',
   },
+  error: {
+    label: 'خطأ {code}',
+    notFoundTitle: 'هذه الصفحة ',
+    notFoundEm: 'غير موجودة.',
+    notFoundText: 'ربما الرابط قديم أو به خطأ. يمكنك البدء من هنا بدلًا من ذلك.',
+    title: 'حدث ',
+    titleEm: 'خطأ ما.',
+    text: 'عذرًا، تعذّر تحميل الصفحة. حاول مرة أخرى، أو تواصل معي مباشرة.',
+    home: 'العودة للرئيسية',
+    projects: 'شاهد أعمالي',
+    pageTitle: 'الصفحة غير موجودة — فاطمة توفيق',
+    errorPageTitle: 'خطأ — فاطمة توفيق',
+  },
   privacy: {
     title: 'سياسة الخصوصية',
     breadcrumb: 'الخصوصية',

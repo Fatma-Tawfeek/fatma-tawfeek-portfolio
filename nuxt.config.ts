@@ -85,6 +85,7 @@ export default defineNuxtConfig({
   // Cache images for 30 days (file names aren't hashed, so not "immutable"). /_nuxt/ assets are already cached for a year.
   routeRules: {
     '/images/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
+    '/og/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
     '/favicon.*': { headers: { 'cache-control': 'public, max-age=2592000' } },
   },
 

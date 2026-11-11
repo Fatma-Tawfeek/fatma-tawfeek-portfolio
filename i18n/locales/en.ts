@@ -61,6 +61,19 @@ export default {
     // Approved trust line for the navy CTA band
     trust: 'Working remotely with clients worldwide',
   },
+  error: {
+    label: 'error {code}',
+    notFoundTitle: 'This page doesn’t ',
+    notFoundEm: 'exist.',
+    notFoundText: 'The link may be old or mistyped. Here are some places to start instead.',
+    title: 'Something went ',
+    titleEm: 'wrong.',
+    text: 'Sorry — the page couldn’t load. Please try again, or reach me directly.',
+    home: 'Back to home',
+    projects: 'See my projects',
+    pageTitle: 'Page not found — Fatma Tawfeek',
+    errorPageTitle: 'Error — Fatma Tawfeek',
+  },
   privacy: {
     title: 'Privacy Policy',
     breadcrumb: 'privacy',
