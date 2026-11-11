@@ -59,8 +59,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     </nav>
 
     <div class="flex items-center gap-[18px] text-[14px]">
+      <!-- `external` = full page load, not client-side navigation. Kufam uses font-display: optional and is only
+           preloaded on /ar pages; fetched mid-session it misses the ~100ms window and the browser keeps the
+           fallback font until a reload. A full load brings the /ar preload, so Arabic titles show in Kufam. -->
       <NuxtLink
         :to="switchLocalePath(otherLocale)"
+        external
         :lang="otherLocale"
         :hreflang="otherLocale"
         class="tap-target font-semibold text-muted after:-inset-x-[17px] hover:text-muted"
