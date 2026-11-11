@@ -1,4 +1,10 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
+// The site's public URL, in ONE place. Canonical URLs, hreflang, sitemap, robots.txt, OG images, JSON-LD and
+// /llms.txt all read it (through site config). Set NUXT_PUBLIC_SITE_URL in .env and in Cloudflare Pages
+// (e.g. https://yourdomain.com, no trailing slash). The site is static, so it's read at build time.
+const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || 'https://example.com').replace(/\/+$/, '')
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
@@ -33,15 +39,14 @@ export default defineNuxtConfig({
 
   // Used by @nuxtjs/seo (sitemap, robots, canonical URLs, OG, schema.org)
   site: {
-    // TODO: replace with the real *.vercel.app URL after the first deploy (or set NUXT_SITE_URL)
-    url: 'https://fatma-tawfeek.vercel.app',
+    url: siteUrl,
     name: 'Fatma Tawfeek',
     description: 'Frontend & Shopify developer — fast web apps and Shopify stores that sell.',
     defaultLocale: 'en',
   },
 
   i18n: {
-    baseUrl: 'https://fatma-tawfeek.vercel.app',
+    baseUrl: siteUrl,
     defaultLocale: 'en',
     strategy: 'prefix_except_default',
     detectBrowserLanguage: false,
@@ -59,6 +64,21 @@ export default defineNuxtConfig({
         allow: ['/'],
       },
     ],
+  },
+
+  // One /sitemap.xml (with en/ar alternates) instead of a sitemap index with one file per language
+  sitemap: {
+    sitemaps: false,
+  },
+
+  // Link preview images are pre-made files (public/og/, `npm run og`), so the OG image generator isn't used
+  ogImage: {
+    enabled: false,
+  },
+
+  seo: {
+    // Needs Unhead v3 (Nuxt 4); on Nuxt 3 it only logs a warning
+    treeShakeUseSeoMeta: false,
   },
 
   tailwindcss: {
@@ -82,15 +102,34 @@ export default defineNuxtConfig({
     ],
   },
 
-  // Cache images for 30 days (file names aren't hashed, so not "immutable"). /_nuxt/ assets are already cached for a year.
-  routeRules: {
-    '/images/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
-    '/og/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
-    '/favicon.*': { headers: { 'cache-control': 'public, max-age=2592000' } },
+  // Cache and security headers live in public/_headers (Cloudflare Pages).
+
+  hooks: {
+    // @nuxt/fonts emits each self-hosted font file once per CSS chunk that uses it (same name, same file),
+    // which makes Vite print "overwrites a previously emitted file" warnings. Hide only those.
+    'vite:extendConfig'(config) {
+      const rollupOptions = ((config.build ??= {}).rollupOptions ??= {})
+      const previous = rollupOptions.onwarn
+      rollupOptions.onwarn = (warning, warn) => {
+        if (warning.code === 'FILE_NAME_CONFLICT' && warning.message.includes('/fonts/')) return
+        previous ? previous(warning, warn) : warn(warning)
+      }
+    },
   },
 
   nitro: {
+    // Plain static site for Cloudflare Pages, written to dist/. (Not the 'cloudflare-pages-static' preset: it adds a
+    // `/* /404.html 404` rule to _redirects, which Cloudflare doesn't support; Pages serves 404.html by itself.)
+    // Headers: public/_headers.
+    preset: 'static',
+    output: {
+      dir: '{{ rootDir }}/.output',
+      publicDir: '{{ rootDir }}/dist',
+    },
     prerender: {
+      // Write /projects as projects.html (not projects/index.html): Cloudflare Pages then serves /projects
+      // directly instead of redirecting to /projects/, so URLs match the canonical tags (no trailing slash).
+      autoSubfolderIndex: false,
       crawlLinks: true,
       routes: ['/', '/llms.txt'],
     },

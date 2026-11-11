@@ -84,7 +84,7 @@ export const projects: Project[] = [
     title: "Al-Habib Factory",
     type: "site",
     tag: "Nuxt · Live",
-    live: "https://www.alhabibfactory.com/",
+    live: "https://alhabibfactory.com/",
     image: true,
     alt: "Al-Habib Factory homepage in Arabic: hero photo of a modern building with aluminium windows and glass facades",
     description:
@@ -100,8 +100,7 @@ export const projects: Project[] = [
   },
   {
     slug: "envi-comm",
-    // Description from the approved design. Stack: the old repo lists Nuxt + Tailwind only
-    // (the design also had PrimeVue) — TODO(owner): confirm whether PrimeVue was used.
+    // Description from the approved design. Stack confirmed by owner: Nuxt + Tailwind (no PrimeVue).
     title: "Envi Comm",
     type: "site",
     tag: "Nuxt · Live",
@@ -138,8 +137,8 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "millennial-star-schools",
-    title: "Millennial Star International Schools",
+    slug: "millennium-star-schools",
+    title: "Millennium Star International Schools",
     type: "site",
     tag: "WordPress · Live",
     live: "https://msic.sa/",
@@ -175,26 +174,26 @@ export const projects: Project[] = [
   },
   {
     slug: "mosques-app-landing",
-    title: "Mosques App Landing Page",
+    title: "Masajid App Landing Page",
     type: "site",
     tag: "Tailwind · Live",
     live: "https://masajjed.com/",
     image: true,
-    alt: "Mosques app landing page in Arabic: three phone screens showing prayer times and nearby mosques",
+    alt: "Masajid app landing page in Arabic: three phone screens showing prayer times and nearby mosques",
     description:
-      "Landing page for an app that connects Muslims with mosques in Saudi Arabia — mosque info, services and directions.",
+      "Landing page for Masajid, an app that connects Muslims with mosques in Saudi Arabia — mosque info, services and directions.",
     stack: "Tailwind CSS",
     featured: true,
     ar: {
       alt: "صفحة هبوط تطبيق مساجد: ثلاث شاشات جوال تعرض مواقيت الصلاة وأقرب المساجد",
-      title: "صفحة هبوط لتطبيق مساجد",
+      title: "صفحة هبوط تطبيق مساجد",
       description:
         "صفحة هبوط لتطبيق يربط المسلمين بالمساجد في السعودية، ويعرض معلوماتها وخدماتها ويسهّل الوصول إليها.",
     },
   },
   {
     slug: "energy-ventures",
-    // From the live site (WordPress + Elementor detected). TODO(owner): confirm your role and anything to add.
+    // From the live site (WordPress + Elementor). Owner built the whole site.
     title: "Energy Ventures",
     type: "site",
     tag: "WordPress · Live",
@@ -213,7 +212,7 @@ export const projects: Project[] = [
   },
   {
     slug: "benefits-hero",
-    // From the live site (WordPress + Elementor detected). TODO(owner): confirm your role and anything to add.
+    // From the live site (WordPress + Elementor). Owner built the whole site.
     title: "Benefits Hero",
     type: "site",
     tag: "WordPress · Live",

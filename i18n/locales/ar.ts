@@ -151,7 +151,6 @@ export default {
       intro: 'متاحة لوظائف الواجهات الأمامية ومشاريع شوبيفاي. عادةً أرد خلال يوم واحد.',
       // Trust line (Arabic audience): Cairo time is close to Riyadh and Dubai
       trust: 'أعمل عن بُعد مع عملاء من السعودية ومصر وحول العالم · من القاهرة، وبتوقيت قريب من الخليج',
-      direct: 'ستتعامل معي مباشرة، دون وسطاء.',
       whatsapp: 'واتساب',
     },
     form: {

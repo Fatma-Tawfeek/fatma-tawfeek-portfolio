@@ -150,7 +150,6 @@ export default {
       intro: 'Open to frontend roles and Shopify projects. I usually reply within a day.',
       // Approved trust line (owner, step 4)
       trust: 'Working remotely with clients worldwide · Cairo (UTC+2), overlapping with Europe and US mornings',
-      direct: 'You’ll work directly with me.',
       whatsapp: 'WhatsApp',
     },
     form: {

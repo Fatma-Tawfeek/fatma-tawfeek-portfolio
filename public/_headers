@@ -1,0 +1,36 @@
+# Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/)
+# Rules that match the same path are combined.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+  # The site only loads its own files; the contact form posts to Web3Forms.
+  # 'unsafe-inline' is needed for the data and styles Nuxt writes into each static page.
+  # If you turn on Cloudflare Web Analytics later, add https://static.cloudflareinsights.com to script-src
+  # and https://cloudflareinsights.com to connect-src.
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
+# Build assets have a content hash in their name: cache for a year
+/_nuxt/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Robots-Tag: noindex
+
+# Except the "latest build" file Nuxt checks for new deploys
+/_nuxt/builds/latest.json
+  ! Cache-Control
+
+# Images keep the same name when replaced: cache for 30 days
+/images/*
+  Cache-Control: public, max-age=2592000
+/og/*
+  Cache-Control: public, max-age=2592000
+/favicon.svg
+  Cache-Control: public, max-age=2592000
+/favicon.ico
+  Cache-Control: public, max-age=2592000
+/apple-touch-icon.png
+  Cache-Control: public, max-age=2592000

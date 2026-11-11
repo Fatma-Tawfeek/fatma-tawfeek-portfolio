@@ -53,9 +53,10 @@ const { t } = useI18n()
           {{ t('home.hero.viewWork') }}
           <span aria-hidden="true" class="inline-block text-copper-light rtl:-scale-x-100">→</span>
         </a>
-        <!-- TODO(cv): add the CV file (e.g. public/fatma-tawfeek-cv.pdf) and set links.cv -->
+        <!-- Hidden until the CV exists: put the PDF in public/ (e.g. public/fatma-tawfeek-cv.pdf) and set links.cv in content/site.ts -->
         <a
-          :href="links.cv || '#'"
+          v-if="links.cv"
+          :href="links.cv"
           download
           class="inline-flex min-h-[52px] items-center justify-center gap-2 self-center border-b border-underline font-semibold text-navy hover:text-navy sm:self-auto"
         >

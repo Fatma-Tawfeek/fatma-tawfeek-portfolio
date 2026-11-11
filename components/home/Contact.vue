@@ -23,12 +23,7 @@ const social = computed(() => [
         <!-- Approved trust line: small muted text under "I usually reply within a day" -->
         <p class="mt-2 max-w-[380px] text-[13px] leading-[1.6] text-muted">{{ t('home.contact.trust') }}</p>
 
-        <div class="mt-6 flex items-center gap-3">
-          <AppAvatar :size="44" on-sand />
-          <span class="text-[14px] font-medium text-navy">{{ t('home.contact.direct') }}</span>
-        </div>
-
-        <div class="mt-5 flex flex-col gap-2.5 text-[15px]">
+        <div class="mt-6 flex flex-col gap-2.5 text-[15px]">
           <a :href="links.email" class="tap-target self-start font-semibold text-navy hover:text-navy">{{ links.emailAddress }}</a>
           <ul class="flex flex-wrap gap-x-5 gap-y-3 text-[14px]">
             <li v-for="l in social" :key="l.href">

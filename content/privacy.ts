@@ -3,7 +3,7 @@
 // (e.g. GA4 is added → add an analytics section and a cookie consent banner, see CLAUDE.md).
 //
 // Facts this is based on: contact form sent through Web3Forms, WhatsApp link (wa.me), email,
-// hosting on Vercel, fonts self-hosted (no requests to Google Fonts), no cookies, no analytics.
+// hosting on Cloudflare Pages, fonts self-hosted (no requests to Google Fonts), no cookies, no analytics.
 import { links } from './site'
 
 export interface PrivacySection {
@@ -45,7 +45,7 @@ const en: PrivacyContent = {
     {
       title: 'Hosting',
       body: [
-        'The site is hosted on Vercel. Like any web host, Vercel’s servers may log technical data such as your IP address, browser type and the pages requested, to deliver the site and keep it secure. I don’t use these logs to identify visitors.',
+        'The site is hosted on Cloudflare Pages. Like any web host, Cloudflare’s servers may log technical data such as your IP address, browser type and the pages requested, to deliver the site and keep it secure. I don’t use these logs to identify visitors.',
         'Fonts are served from this site itself, so your browser doesn’t contact Google Fonts or other font services.',
       ],
     },
@@ -99,7 +99,7 @@ const ar: PrivacyContent = {
     {
       title: 'الاستضافة',
       body: [
-        'الموقع مستضاف على Vercel. وكأي خدمة استضافة، قد تسجّل خوادم Vercel بيانات تقنية مثل عنوان IP ونوع المتصفح والصفحات المطلوبة، لتشغيل الموقع وحمايته. لا أستخدم هذه السجلات للتعرّف على الزوار.',
+        'الموقع مستضاف على Cloudflare Pages. وكأي خدمة استضافة، قد تسجّل خوادم Cloudflare بيانات تقنية مثل عنوان IP ونوع المتصفح والصفحات المطلوبة، لتشغيل الموقع وحمايته. لا أستخدم هذه السجلات للتعرّف على الزوار.',
         'الخطوط تُحمَّل من الموقع نفسه، فلا يتصل متصفحك بخدمة Google Fonts أو أي خدمة خطوط أخرى.',
       ],
     },
