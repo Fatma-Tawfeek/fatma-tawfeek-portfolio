@@ -13,7 +13,7 @@ const gradients = {
   'navy-logo': 'linear-gradient(135deg,#2A4290 0%,#1B2B5E 55%,#121D45 100%)',
   // "FT" letters inside the logo
   'logo-text': 'linear-gradient(120deg,#E8AA7A 0%,#F4C9A4 45%,#D98C57 100%)',
-  // Scroll progress bar (horizontal)
+  // Page-loading bar (horizontal)
   progress: 'linear-gradient(90deg,#8E4A1E 0%,#B0622C 50%,#E08A55 80%,#F4B48A 100%)',
   // Scrollbar thumb (vertical)
   scrollbar: 'linear-gradient(180deg,#8E4A1E 0%,#B0622C 45%,#E08A55 75%,#F4B48A 100%)',

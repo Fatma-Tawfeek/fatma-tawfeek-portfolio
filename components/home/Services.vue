@@ -8,8 +8,8 @@ const localePath = useLocalePath()
 
 <template>
   <section id="services" class="wrap scroll-mt-6 pb-6 pt-20 sm:pt-28">
-    <SectionLabel>{{ t('home.services.label') }}</SectionLabel>
-    <h2 class="mt-2.5 font-serif text-[clamp(36px,4vw,52px)] font-normal leading-[1.05] tracking-[-0.02em]">
+    <SectionLabel v-reveal>{{ t('home.services.label') }}</SectionLabel>
+    <h2 v-reveal="1" class="mt-2.5 font-serif text-[clamp(36px,4vw,52px)] font-normal leading-[1.05] tracking-[-0.02em]">
       {{ t('home.services.title') }}
     </h2>
 
@@ -17,6 +17,7 @@ const localePath = useLocalePath()
       <NuxtLink
         v-for="(slug, i) in serviceSlugs"
         :key="slug"
+        v-reveal="i"
         :to="localePath(`/services/${slug}`)"
         class="group relative flex flex-col gap-2 border-b border-line py-7 text-navy hover:text-navy lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-8 lg:gap-y-3"
       >

@@ -65,10 +65,10 @@ const copperButton =
     <!-- ============ WHAT'S INCLUDED ============ -->
     <section class="border-y border-line bg-sand">
       <div class="wrap py-20 sm:py-24">
-        <SectionLabel>{{ t('service.includedLabel') }}</SectionLabel>
-        <h2 :class="['mt-2.5', sectionTitle]">{{ service.included.title }}</h2>
+        <SectionLabel v-reveal>{{ t('service.includedLabel') }}</SectionLabel>
+        <h2 v-reveal="1" :class="['mt-2.5', sectionTitle]">{{ service.included.title }}</h2>
         <ul class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <li v-for="(item, i) in service.included.items" :key="item.title" class="rounded-[14px] border border-line bg-white p-7">
+          <li v-for="(item, i) in service.included.items" :key="item.title" v-reveal="i % 3" class="rounded-[14px] border border-line bg-white p-7">
             <p class="font-mono text-[12px] text-copper-text">{{ pad(i + 1) }}</p>
             <h3 class="mt-2.5 font-serif text-[22px] font-medium leading-[1.3]">{{ item.title }}</h3>
             <p class="mt-2 text-muted">{{ item.text }}</p>
@@ -79,11 +79,12 @@ const copperButton =
 
     <!-- ============ PROCESS ============ -->
     <section class="wrap py-20 sm:py-[104px]">
-      <SectionLabel>{{ t('service.processLabel') }}</SectionLabel>
-      <h2 :class="['mt-2.5', sectionTitle]">{{ service.process.title }}</h2>
+      <SectionLabel v-reveal>{{ t('service.processLabel') }}</SectionLabel>
+      <h2 v-reveal="1" :class="['mt-2.5', sectionTitle]">{{ service.process.title }}</h2>
       <ol class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <li
           v-for="(step, i) in service.process.steps"
+          v-reveal="i"
           :key="step.title"
           class="min-w-0 border-t-2 pt-5"
           :class="i === 0 ? 'border-copper' : 'border-line'"
@@ -97,7 +98,7 @@ const copperButton =
 
     <!-- ============ RELATED WORK (optional) ============ -->
     <section v-if="service.related" class="border-y border-line bg-sand">
-      <div class="wrap flex flex-col gap-8 py-20 sm:py-24 lg:flex-row lg:items-center lg:gap-14">
+      <div v-reveal class="wrap flex flex-col gap-8 py-20 sm:py-24 lg:flex-row lg:items-center lg:gap-14">
         <div
           class="relative flex aspect-[16/10] min-w-0 items-center justify-center overflow-hidden rounded-[14px] border border-line bg-white text-[13px] text-muted-2 lg:flex-[1_1_460px]"
         >
@@ -137,7 +138,7 @@ const copperButton =
     <!-- ============ NAVY CTA BAND ============ -->
     <section class="bg-navy bg-gradient-navy text-cream">
       <div class="wrap flex flex-col items-start gap-7 py-16 sm:py-[88px] lg:flex-row lg:items-center lg:justify-between">
-        <div class="max-w-[640px]">
+        <div v-reveal class="max-w-[640px]">
           <h2 class="font-serif text-[clamp(32px,3.6vw,48px)] font-normal leading-[1.1] rtl:leading-[1.4]">
             {{ service.cta.before }}<em class="italic text-copper-light rtl:not-italic">{{ service.cta.em }}</em>
           </h2>

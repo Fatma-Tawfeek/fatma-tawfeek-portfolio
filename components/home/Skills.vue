@@ -9,14 +9,15 @@ const groups = useLocalized(skills)
 <template>
   <section id="skills" class="border-y border-line bg-sand">
     <div class="wrap py-20 sm:py-24">
-      <SectionLabel>{{ t('home.skills.label') }}</SectionLabel>
-      <h2 class="mt-2.5 font-serif text-[clamp(36px,4vw,52px)] font-normal leading-[1.05] tracking-[-0.02em]">
+      <SectionLabel v-reveal>{{ t('home.skills.label') }}</SectionLabel>
+      <h2 v-reveal="1" class="mt-2.5 font-serif text-[clamp(36px,4vw,52px)] font-normal leading-[1.05] tracking-[-0.02em]">
         {{ t('home.skills.title') }}
       </h2>
 
       <div class="mt-10 border-t border-line-skills">
         <div
-          v-for="g in groups"
+          v-for="(g, gi) in groups"
+          v-reveal="gi"
           :key="g.title"
           class="flex flex-col gap-3 border-b border-line-skills py-6 sm:flex-row sm:flex-wrap sm:gap-x-10"
         >

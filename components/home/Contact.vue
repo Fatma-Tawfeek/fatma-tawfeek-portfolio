@@ -14,7 +14,7 @@ const social = computed(() => [
 <template>
   <section id="contact" class="border-t border-line bg-sand">
     <div class="wrap flex flex-col gap-12 py-20 sm:py-[104px] lg:flex-row lg:items-start lg:justify-between lg:gap-[72px]">
-      <div class="min-w-0 lg:flex-[1_1_360px]">
+      <div v-reveal class="min-w-0 lg:flex-[1_1_360px]">
         <SectionLabel>{{ t('home.contact.label') }}</SectionLabel>
         <h2 class="mt-2.5 font-serif text-[clamp(38px,4.4vw,60px)] font-normal leading-[1.05] tracking-[-0.02em]">
           {{ t('home.contact.titleBefore') }}<em class="italic text-copper rtl:whitespace-nowrap rtl:not-italic">{{ t('home.contact.titleEm') }}</em>
@@ -33,7 +33,7 @@ const social = computed(() => [
         </div>
       </div>
 
-      <ContactForm class="lg:flex-[1_1_420px]" />
+      <ContactForm v-reveal="2" class="lg:flex-[1_1_420px]" />
     </div>
   </section>
 </template>

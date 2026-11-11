@@ -62,7 +62,7 @@ const shown = computed(() => (active.value === 'all' ? all.value : all.value.fil
       </div>
 
       <div class="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
-        <ProjectCard v-for="p in shown" :key="p.slug" :project="p" heading-tag="h2" compact />
+        <ProjectCard v-for="(p, i) in shown" :key="p.slug" v-reveal="i % 3" :project="p" heading-tag="h2" compact />
       </div>
     </section>
   </div>

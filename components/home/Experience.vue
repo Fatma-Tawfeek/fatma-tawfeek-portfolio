@@ -8,14 +8,15 @@ const items = useLocalized(experience)
 
 <template>
   <section id="journey" class="wrap py-20 sm:py-28">
-    <SectionLabel>{{ t('home.experience.label') }}</SectionLabel>
-    <h2 class="mt-2.5 font-serif text-[clamp(36px,4vw,52px)] font-normal leading-[1.05] tracking-[-0.02em]">
+    <SectionLabel v-reveal>{{ t('home.experience.label') }}</SectionLabel>
+    <h2 v-reveal="1" class="mt-2.5 font-serif text-[clamp(36px,4vw,52px)] font-normal leading-[1.05] tracking-[-0.02em]">
       {{ t('home.experience.title') }}
     </h2>
 
     <ol class="mt-10 border-t border-line">
       <li
-        v-for="job in items"
+        v-for="(job, ji) in items"
+        v-reveal="ji"
         :key="job.dates"
         class="flex flex-col gap-2 border-b border-line py-7 sm:flex-row sm:flex-wrap sm:gap-x-10"
       >

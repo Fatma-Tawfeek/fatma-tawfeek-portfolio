@@ -1,3 +1,5 @@
+import type { UserConfig } from 'vite'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
 // The site's public URL, in ONE place. Canonical URLs, hreflang, sitemap, robots.txt, OG images, JSON-LD and
@@ -26,6 +28,16 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
+      script: [
+        {
+          // Scroll reveal (plugins/reveal.ts): mark the page before the first paint so v-reveal elements start
+          // hidden instead of flashing. If the app's JavaScript fails to start, show everything after 4s.
+          key: 'reveal-js',
+          tagPosition: 'head',
+          innerHTML:
+            "document.documentElement.classList.add('reveal-js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('reveal-js')},4000)",
+        },
       ],
     },
   },
@@ -97,17 +109,29 @@ export default defineNuxtConfig({
       { name: 'Playfair Display', provider: 'google', weights: [400, 500, 600], styles: ['normal', 'italic'] },
       { name: 'Plus Jakarta Sans', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal'] },
       { name: 'JetBrains Mono', provider: 'google', weights: [400, 500], styles: ['normal'] },
-      { name: 'Kufam', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal'] },
+      // Arabic titles. Kufam is wider than the fallback font, so swapping it in late adds a line to the hero title
+      // and pushes the page down (CLS). 'optional' + preload (routeRules) = Kufam if it's ready at first paint,
+      // otherwise the fallback for that one page view, never a late swap. It's cached for later pages.
+      { name: 'Kufam', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal'], display: 'optional' },
       { name: 'IBM Plex Sans Arabic', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal'] },
     ],
   },
 
   // Cache and security headers live in public/_headers (Cloudflare Pages).
 
+  // Preload the big-title fonts so they're ready before the first paint. Otherwise the h1 first draws in a
+  // fallback font, then grows when the real font arrives and pushes the page down (layout shift / CLS).
+  routeRules: {
+    // (`fonts` option typed in types/nitro-fonts.d.ts)
+    '/ar': { fonts: { preload: { Kufam: { subsets: ['arabic'] } } } },
+    '/ar/**': { fonts: { preload: { Kufam: { subsets: ['arabic'] } } } },
+  },
+
   hooks: {
     // @nuxt/fonts emits each self-hosted font file once per CSS chunk that uses it (same name, same file),
     // which makes Vite print "overwrites a previously emitted file" warnings. Hide only those.
-    'vite:extendConfig'(config) {
+    'vite:extendConfig'(viteConfig) {
+      const config = viteConfig as UserConfig // typed read-only, but this hook is where Nuxt lets modules edit it
       const rollupOptions = ((config.build ??= {}).rollupOptions ??= {})
       const previous = rollupOptions.onwarn
       rollupOptions.onwarn = (warning, warn) => {
