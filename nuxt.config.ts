@@ -1,4 +1,4 @@
-import type { UserConfig } from 'vite'
+import type { UserConfig } from "vite";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
@@ -7,43 +7,46 @@ import type { UserConfig } from 'vite'
 // (e.g. https://yourdomain.com, no trailing slash). The site is static, so it's read at build time.
 // No fallback domain: `build`/`generate` fail if it's missing, so a placeholder URL can never ship.
 // `nuxi dev` (and `prepare` on npm install) use localhost when it isn't set.
-const isProductionBuild = process.argv.some(arg => arg === 'build' || arg === 'generate')
-const envSiteUrl = process.env.NUXT_PUBLIC_SITE_URL?.trim()
+const isProductionBuild = process.argv.some(
+  (arg) => arg === "build" || arg === "generate",
+);
+const envSiteUrl = process.env.NUXT_PUBLIC_SITE_URL?.trim();
 if (isProductionBuild && !envSiteUrl) {
   throw new Error(
-    'NUXT_PUBLIC_SITE_URL is not set. Set it (e.g. https://yourdomain.com) in .env or in Cloudflare Pages → Settings → Variables and Secrets, for the Production environment.',
-  )
+    "NUXT_PUBLIC_SITE_URL is not set. Set it (e.g. https://yourdomain.com) in .env or in Cloudflare Pages → Settings → Variables and Secrets, for the Production environment.",
+  );
 }
-const siteUrl = (envSiteUrl || 'http://localhost:3000').replace(/\/+$/, '')
+const siteUrl = (envSiteUrl || "http://localhost:3000").replace(/\/+$/, "");
 
 export default defineNuxtConfig({
-  compatibilityDate: '2025-07-15',
+  compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
 
   modules: [
-    '@nuxtjs/tailwindcss',
-    '@nuxtjs/i18n',
-    '@nuxtjs/seo',
-    '@nuxt/fonts',
+    "@nuxtjs/tailwindcss",
+    "@nuxtjs/i18n",
+    "@nuxtjs/seo",
+    "@nuxt/fonts",
+    "nuxt-gtag",
   ],
 
-  css: ['~/assets/css/main.css'],
+  css: ["~/assets/css/main.css"],
 
   app: {
     head: {
       // lang/dir are set per locale by @nuxtjs/i18n (see app.vue)
-      meta: [{ name: 'theme-color', content: '#FCFAF6' }],
+      meta: [{ name: "theme-color", content: "#FCFAF6" }],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
-        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       ],
       script: [
         {
           // Scroll reveal (plugins/reveal.ts): mark the page before the first paint so v-reveal elements start
           // hidden instead of flashing. If the app's JavaScript fails to start, show everything after 4s.
-          key: 'reveal-js',
-          tagPosition: 'head',
+          key: "reveal-js",
+          tagPosition: "head",
           innerHTML:
             "document.documentElement.classList.add('reveal-js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('reveal-js')},4000)",
         },
@@ -54,26 +57,39 @@ export default defineNuxtConfig({
   // Public runtime config. Set NUXT_PUBLIC_WEB3FORMS_KEY in .env (never hard-code it).
   runtimeConfig: {
     public: {
-      web3formsKey: '',
+      web3formsKey: "",
     },
   },
 
   // Used by @nuxtjs/seo (sitemap, robots, canonical URLs, OG, schema.org)
   site: {
     url: siteUrl,
-    name: 'Fatma Tawfeek',
-    description: 'Frontend & Shopify developer — fast web apps and Shopify stores that sell.',
-    defaultLocale: 'en',
+    name: "Fatma Tawfeek",
+    description:
+      "Frontend & Shopify developer — fast web apps and Shopify stores that sell.",
+    defaultLocale: "en",
   },
 
   i18n: {
     baseUrl: siteUrl,
-    defaultLocale: 'en',
-    strategy: 'prefix_except_default',
+    defaultLocale: "en",
+    strategy: "prefix_except_default",
     detectBrowserLanguage: false,
     locales: [
-      { code: 'en', language: 'en', name: 'English', dir: 'ltr', file: 'en.ts' },
-      { code: 'ar', language: 'ar', name: 'العربية', dir: 'rtl', file: 'ar.ts' },
+      {
+        code: "en",
+        language: "en",
+        name: "English",
+        dir: "ltr",
+        file: "en.ts",
+      },
+      {
+        code: "ar",
+        language: "ar",
+        name: "العربية",
+        dir: "rtl",
+        file: "ar.ts",
+      },
     ],
   },
 
@@ -81,8 +97,16 @@ export default defineNuxtConfig({
   robots: {
     groups: [
       {
-        userAgent: ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'],
-        allow: ['/'],
+        userAgent: [
+          "Googlebot",
+          "Bingbot",
+          "GPTBot",
+          "OAI-SearchBot",
+          "ClaudeBot",
+          "PerplexityBot",
+          "Google-Extended",
+        ],
+        allow: ["/"],
       },
     ],
   },
@@ -111,18 +135,44 @@ export default defineNuxtConfig({
   fonts: {
     defaults: {
       weights: [400, 500, 600, 700],
-      styles: ['normal', 'italic'],
-      subsets: ['latin', 'latin-ext', 'arabic'],
+      styles: ["normal", "italic"],
+      subsets: ["latin", "latin-ext", "arabic"],
     },
     families: [
-      { name: 'Playfair Display', provider: 'google', weights: [400, 500, 600], styles: ['normal', 'italic'] },
-      { name: 'Plus Jakarta Sans', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal'] },
-      { name: 'JetBrains Mono', provider: 'google', weights: [400, 500], styles: ['normal'] },
+      {
+        name: "Playfair Display",
+        provider: "google",
+        weights: [400, 500, 600],
+        styles: ["normal", "italic"],
+      },
+      {
+        name: "Plus Jakarta Sans",
+        provider: "google",
+        weights: [400, 500, 600, 700],
+        styles: ["normal"],
+      },
+      {
+        name: "JetBrains Mono",
+        provider: "google",
+        weights: [400, 500],
+        styles: ["normal"],
+      },
       // Arabic titles. Kufam is wider than the fallback font, so swapping it in late adds a line to the hero title
       // and pushes the page down (CLS). 'optional' + preload (routeRules) = Kufam if it's ready at first paint,
       // otherwise the fallback for that one page view, never a late swap. It's cached for later pages.
-      { name: 'Kufam', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal'], display: 'optional' },
-      { name: 'IBM Plex Sans Arabic', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal'] },
+      {
+        name: "Kufam",
+        provider: "google",
+        weights: [400, 500, 600, 700],
+        styles: ["normal"],
+        display: "optional",
+      },
+      {
+        name: "IBM Plex Sans Arabic",
+        provider: "google",
+        weights: [400, 500, 600, 700],
+        styles: ["normal"],
+      },
     ],
   },
 
@@ -132,21 +182,25 @@ export default defineNuxtConfig({
   // fallback font, then grows when the real font arrives and pushes the page down (layout shift / CLS).
   routeRules: {
     // (`fonts` option typed in types/nitro-fonts.d.ts)
-    '/ar': { fonts: { preload: { Kufam: { subsets: ['arabic'] } } } },
-    '/ar/**': { fonts: { preload: { Kufam: { subsets: ['arabic'] } } } },
+    "/ar": { fonts: { preload: { Kufam: { subsets: ["arabic"] } } } },
+    "/ar/**": { fonts: { preload: { Kufam: { subsets: ["arabic"] } } } },
   },
 
   hooks: {
     // @nuxt/fonts emits each self-hosted font file once per CSS chunk that uses it (same name, same file),
     // which makes Vite print "overwrites a previously emitted file" warnings. Hide only those.
-    'vite:extendConfig'(viteConfig) {
-      const config = viteConfig as UserConfig // typed read-only, but this hook is where Nuxt lets modules edit it
-      const rollupOptions = ((config.build ??= {}).rollupOptions ??= {})
-      const previous = rollupOptions.onwarn
+    "vite:extendConfig"(viteConfig) {
+      const config = viteConfig as UserConfig; // typed read-only, but this hook is where Nuxt lets modules edit it
+      const rollupOptions = ((config.build ??= {}).rollupOptions ??= {});
+      const previous = rollupOptions.onwarn;
       rollupOptions.onwarn = (warning, warn) => {
-        if (warning.code === 'FILE_NAME_CONFLICT' && warning.message.includes('/fonts/')) return
-        previous ? previous(warning, warn) : warn(warning)
-      }
+        if (
+          warning.code === "FILE_NAME_CONFLICT" &&
+          warning.message.includes("/fonts/")
+        )
+          return;
+        previous ? previous(warning, warn) : warn(warning);
+      };
     },
   },
 
@@ -154,17 +208,20 @@ export default defineNuxtConfig({
     // Plain static site for Cloudflare Pages, written to dist/. (Not the 'cloudflare-pages-static' preset: it adds a
     // `/* /404.html 404` rule to _redirects, which Cloudflare doesn't support; Pages serves 404.html by itself.)
     // Headers: public/_headers.
-    preset: 'static',
+    preset: "static",
     output: {
-      dir: '{{ rootDir }}/.output',
-      publicDir: '{{ rootDir }}/dist',
+      dir: "{{ rootDir }}/.output",
+      publicDir: "{{ rootDir }}/dist",
     },
     prerender: {
       // Write /projects as projects.html (not projects/index.html): Cloudflare Pages then serves /projects
       // directly instead of redirecting to /projects/, so URLs match the canonical tags (no trailing slash).
       autoSubfolderIndex: false,
       crawlLinks: true,
-      routes: ['/', '/llms.txt'],
+      routes: ["/", "/llms.txt"],
     },
   },
-})
+  gtag: {
+    id: "G-8LH01BKD0G",
+  },
+});
