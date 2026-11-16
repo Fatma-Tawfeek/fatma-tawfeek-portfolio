@@ -1,9 +1,9 @@
 // Privacy Policy text for /privacy and /ar/privacy.
-// Owner: please review before launch. Update `updated` and the text when something changes
-// (e.g. GA4 is added → add an analytics section and a cookie consent banner, see CLAUDE.md).
+// Owner: please review before launch. Update `updated` and the text when something changes.
 //
 // Facts this is based on: contact form sent through Web3Forms, WhatsApp link (wa.me), email,
-// hosting on Cloudflare Pages, fonts self-hosted (no requests to Google Fonts), no cookies, no analytics.
+// hosting on Cloudflare Pages, fonts self-hosted (no requests to Google Fonts), Cloudflare Web Analytics
+// (no cookies, no cross-site tracking, so no cookie banner needed), no other cookies or trackers.
 import { links } from './site'
 
 export interface PrivacySection {
@@ -20,14 +20,14 @@ export interface PrivacyContent {
 }
 
 /** Last updated (ISO date). Shown on the page, formatted per language. */
-export const updated = '2026-11-11'
+export const updated = '2026-11-16'
 
 export const privacyEmail = links.emailAddress
 
 const en: PrivacyContent = {
   updatedLabel: 'Last updated',
   intro:
-    'This site belongs to Fatma Tawfeek, a freelance frontend and Shopify developer based in Cairo, Egypt. This page explains what personal data I receive when you visit the site or contact me, and what I do with it. In short: I only use your details to reply to you, I don’t sell them, and this site uses no cookies or tracking.',
+    'This site belongs to Fatma Tawfeek, a freelance frontend and Shopify developer based in Cairo, Egypt. This page explains what personal data I receive when you visit the site or contact me, and what I do with it. In short: I only use your details to reply to you, I don’t sell them, and this site uses no cookies and doesn’t track you.',
   sections: [
     {
       title: 'Contact form',
@@ -52,7 +52,8 @@ const en: PrivacyContent = {
     {
       title: 'Cookies and analytics',
       body: [
-        'This site doesn’t set cookies and doesn’t use analytics or advertising trackers. If that changes, I’ll update this page and ask for your consent first where the law requires it.',
+        'To see how many people visit the site and which pages they read, I use Cloudflare Web Analytics. It’s a privacy-first analytics service: it uses no cookies and doesn’t store anything on your device, doesn’t use your IP address or other details to identify you or build a profile of you, and doesn’t track you across other websites. It only collects counts such as page views, the page that sent you here, your country, and your browser and device type.',
+        'This site sets no cookies and uses no advertising trackers. If that changes, I’ll update this page and ask for your consent first where the law requires it.',
       ],
     },
     {
@@ -81,7 +82,7 @@ const en: PrivacyContent = {
 const ar: PrivacyContent = {
   updatedLabel: 'آخر تحديث',
   intro:
-    'هذا الموقع مملوك لفاطمة توفيق، مطوّرة واجهات أمامية وشوبيفاي مستقلة من القاهرة، مصر. توضح هذه الصفحة البيانات الشخصية التي تصلني عند زيارتك للموقع أو تواصلك معي، وكيف أستخدمها. باختصار: أستخدم بياناتك للرد عليك فقط، ولا أبيعها لأي جهة، والموقع لا يستخدم ملفات تعريف الارتباط (الكوكيز) ولا أدوات تتبّع.',
+    'هذا الموقع مملوك لفاطمة توفيق، مطوّرة واجهات أمامية وشوبيفاي مستقلة من القاهرة، مصر. توضح هذه الصفحة البيانات الشخصية التي تصلني عند زيارتك للموقع أو تواصلك معي، وكيف أستخدمها. باختصار: أستخدم بياناتك للرد عليك فقط، ولا أبيعها لأي جهة، والموقع لا يستخدم ملفات تعريف الارتباط (الكوكيز) ولا يتتبّعك.',
   sections: [
     {
       title: 'نموذج التواصل',
@@ -106,7 +107,8 @@ const ar: PrivacyContent = {
     {
       title: 'ملفات تعريف الارتباط والتحليلات',
       body: [
-        'لا يستخدم هذا الموقع ملفات تعريف الارتباط (الكوكيز)، ولا أدوات تحليلات أو تتبّع إعلاني. إذا تغيّر ذلك، سأحدّث هذه الصفحة وأطلب موافقتك أولًا متى اشترط القانون ذلك.',
+        'لمعرفة عدد زوار الموقع والصفحات التي يقرؤونها، أستخدم Cloudflare Web Analytics، وهي خدمة تحليلات تضع الخصوصية أولًا: لا تستخدم ملفات تعريف الارتباط (الكوكيز) ولا تحفظ أي شيء على جهازك، ولا تستخدم عنوان IP أو أي بيانات أخرى للتعرّف عليك أو لبناء ملف عنك، ولا تتتبّعك عبر المواقع الأخرى. وتجمع أرقامًا إجمالية فقط، مثل عدد مشاهدات الصفحات، والصفحة التي أوصلتك إلى الموقع، ودولتك، ونوع متصفحك وجهازك.',
+        'لا يستخدم هذا الموقع ملفات تعريف الارتباط (الكوكيز) ولا أدوات تتبّع إعلاني. إذا تغيّر ذلك، سأحدّث هذه الصفحة وأطلب موافقتك أولًا متى اشترط القانون ذلك.',
       ],
     },
     {

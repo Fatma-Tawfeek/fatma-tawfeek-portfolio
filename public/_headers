@@ -9,11 +9,10 @@
   Strict-Transport-Security: max-age=31536000
   Cross-Origin-Opener-Policy: same-origin
   # The site only loads its own files; the contact form posts to Web3Forms.
-  # Google Analytics 4 (nuxt-gtag): Google's documented GA4 domains in script-src, img-src and connect-src.
+  # Cloudflare Web Analytics (automatic setup, Cloudflare injects the beacon): the beacon script comes from
+  # static.cloudflareinsights.com and sends its data to cloudflareinsights.com.
   # 'unsafe-inline' is needed for the data and styles Nuxt writes into each static page.
-  # If you turn on Cloudflare Web Analytics later, add https://static.cloudflareinsights.com to script-src
-  # and https://cloudflareinsights.com to connect-src.
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
 
 # Build assets have a content hash in their name: cache for a year
 /_nuxt/*

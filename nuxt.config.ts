@@ -27,7 +27,6 @@ export default defineNuxtConfig({
     "@nuxtjs/i18n",
     "@nuxtjs/seo",
     "@nuxt/fonts",
-    "nuxt-gtag",
   ],
 
   css: ["~/assets/css/main.css"],
@@ -177,6 +176,8 @@ export default defineNuxtConfig({
   },
 
   // Cache and security headers live in public/_headers (Cloudflare Pages).
+  // Analytics: Cloudflare Web Analytics, turned on in the Cloudflare dashboard (automatic setup). Cloudflare injects
+  // its own beacon script into the pages, so there is no analytics code or module here.
 
   // Preload the big-title fonts so they're ready before the first paint. Otherwise the h1 first draws in a
   // fallback font, then grows when the real font arrives and pushes the page down (layout shift / CLS).
@@ -220,8 +221,5 @@ export default defineNuxtConfig({
       crawlLinks: true,
       routes: ["/", "/llms.txt"],
     },
-  },
-  gtag: {
-    id: "G-8LH01BKD0G",
   },
 });
