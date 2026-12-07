@@ -29,6 +29,14 @@ export default {
         { title: 'Launch', text: 'Final checks, speed test and launch — plus support after.' },
       ],
     },
+    related: {
+      label: 'selected work',
+      title: 'Amberleaf',
+      text: 'A botanical skincare concept store. I created the brand, designed every page and built the theme on Shopify’s Horizon: custom blocks and sections, a cart drawer with a free shipping bar and “Complete your routine” upsell, and product metafields, all editable in the theme editor.',
+      link: '/projects/amberleaf',
+      placeholder: 'Amberleaf home page hero with an amber Vitamin C serum bottle on a terracotta arch',
+      image: '/images/projects/amberleaf',
+    },
     cta: { before: 'Ready for a theme that’s ', em: 'truly yours?' },
     schema: {
       name: 'Custom Shopify Theme Development',
@@ -63,6 +71,14 @@ export default {
         { title: 'تنفيذ', text: 'تتابع العمل أولًا بأول على نسخة معاينة خاصة.' },
         { title: 'إطلاق', text: 'مراجعة نهائية واختبار للسرعة ثم الإطلاق — مع دعم بعد التسليم.' },
       ],
+    },
+    related: {
+      label: 'من أعمالي',
+      title: 'Amberleaf',
+      text: 'متجر نموذجي لعلامة عناية بالبشرة من مكونات نباتية. صمّمت هوية العلامة وكل صفحات المتجر، وبنيت الثيم على Horizon من شوبيفاي: بلوكات وأقسام مخصّصة، وسلة جانبية مع شريط للشحن المجاني واقتراحات «أكمل روتينك»، وحقول Metafields للمنتجات، وكل ذلك قابل للتعديل من محرر الثيم.',
+      link: '/projects/amberleaf',
+      placeholder: 'الواجهة الرئيسية لمتجر Amberleaf: عبوة سيروم فيتامين C بلون العنبر أمام قوس بلون التيراكوتا',
+      image: '/images/projects/amberleaf',
     },
     cta: { before: 'جاهز لثيم يشبه علامتك ', em: 'فعلًا؟' },
     schema: {

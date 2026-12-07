@@ -4,12 +4,17 @@ import { links } from '~/content/site'
 import { servicePages, serviceSlugs } from '~/content/services'
 import seoEn from '~/content/seo/en'
 import { areaServed } from '~/content/schema'
+import { caseStudies } from '~/content/case-studies'
 
 export default defineEventHandler((event) => {
   const base = getSiteConfig(event).url.replace(/\/$/, '')
 
   const services = serviceSlugs
     .map((slug) => `- [${seoEn[slug].title.replace(/ — Fatma Tawfeek$/, '')}](${base}/services/${slug}): ${servicePages[slug].en.intro}`)
+    .join('\n')
+
+  const caseStudyLines = Object.entries(caseStudies)
+    .map(([slug, c]) => `- [Case study: ${c.en.title}](${base}/projects/${slug}): ${c.en.tagline} ${c.en.summary}`)
     .join('\n')
 
   const body = `# Fatma Tawfeek
@@ -29,6 +34,7 @@ ${services}
 - [Home (English)](${base}/): services, selected work, skills, experience and contact form
 - [Home (Arabic)](${base}/ar): the same site in Arabic, for clients in Saudi Arabia, the Gulf and Egypt
 - [Projects](${base}/projects): Shopify stores, web apps and websites, with what was done on each one
+${caseStudyLines}
 - [Privacy Policy](${base}/privacy)
 
 ## Contact

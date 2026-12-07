@@ -10,7 +10,8 @@
 //     top of the page in scripts/screenshot-sources/<slug>.png (or let the script capture `live`), then run
 //     `npm run screenshots -- <slug>`. Until then a "[ Title screenshot ]" placeholder is shown.
 //   - soon: true → dashed "coming soon" tile instead of a screenshot
-//   - featured: true → also shown on the home page (keep it to 2)
+//   - featured: true → also shown on the home page (2-column grid: keep the number even)
+//   - caseStudy: true → the card links to its own page, /projects/<slug> (see content/case-studies/)
 //   - ar: Arabic text for /ar; any field left out falls back to English
 // The order here is the order on the page.
 
@@ -37,10 +38,31 @@ export interface Project extends ProjectText {
   image?: boolean;
   soon?: boolean;
   featured?: boolean;
+  /** true → the card links to /projects/<slug> (content in content/case-studies/<slug>.ts) */
+  caseStudy?: boolean;
   ar?: Partial<ProjectText>;
 }
 
 export const projects: Project[] = [
+  {
+    slug: "amberleaf",
+    title: "Amberleaf",
+    type: "shopify",
+    tag: "Shopify · Horizon",
+    live: "https://amberleaf-nru8lwwd.myshopify.com",
+    image: true,
+    alt: "Amberleaf home page hero with an amber Vitamin C serum bottle on a terracotta arch",
+    description:
+      "A botanical skincare store, designed and built on Shopify’s Horizon theme.",
+    stack: "Shopify · Liquid · Horizon",
+    featured: true,
+    caseStudy: true,
+    ar: {
+      alt: "الواجهة الرئيسية لمتجر Amberleaf: عبوة سيروم فيتامين C بلون العنبر أمام قوس بلون التيراكوتا",
+      description:
+        "متجر لمستحضرات العناية بالبشرة من مكونات نباتية، صمّمته وبنيته على ثيم Horizon من شوبيفاي.",
+    },
+  },
   {
     slug: "arabic-shopify-store",
     title: "Arabic Shopify Store",
@@ -84,7 +106,7 @@ export const projects: Project[] = [
     title: "Al-Habib Factory",
     type: "site",
     tag: "Nuxt · Live",
-    live: "https://alhabibfactory.com/",
+    live: "https://alhabib-factory.vercel.app/",
     image: true,
     alt: "Al-Habib Factory homepage in Arabic: hero photo of a modern building with aluminium windows and glass facades",
     description:
@@ -104,7 +126,7 @@ export const projects: Project[] = [
     title: "Envi Comm",
     type: "site",
     tag: "Nuxt · Live",
-    live: "https://www.envicomm.org/",
+    live: "https://envicomm-revamp.vercel.app/",
     image: true,
     alt: "Envi Comm homepage: “EIS Tailored for Your Industry” banner with photos of the team at project sites",
     description:
@@ -183,7 +205,6 @@ export const projects: Project[] = [
     description:
       "Landing page for Masajid, an app that connects Muslims with mosques in Saudi Arabia — mosque info, services and directions.",
     stack: "Tailwind CSS",
-    featured: true,
     ar: {
       alt: "صفحة هبوط تطبيق مساجد: ثلاث شاشات جوال تعرض مواقيت الصلاة وأقرب المساجد",
       title: "صفحة هبوط تطبيق مساجد",

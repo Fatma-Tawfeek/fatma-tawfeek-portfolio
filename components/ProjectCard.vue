@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // Project card shared by the home "Selected work" grid and /projects (design/Projects.dc.html).
+import { NuxtLink } from '#components'
 import { projectImage, type Project } from '~/content/projects'
 
 // compact: for the 3-column /projects grid (smaller title and tag pill from 1280px up)
@@ -16,6 +17,9 @@ const sizes = computed(() =>
     : '(min-width: 1280px) 520px, (min-width: 768px) 50vw, 100vw',
 )
 const { t } = useI18n()
+const localePath = useLocalePath()
+// Projects with a case study link to /projects/<slug>; the rest stay as they are
+const caseStudyPath = computed(() => (props.project.caseStudy ? localePath(`/projects/${props.project.slug}`) : null))
 </script>
 
 <template>
@@ -29,9 +33,13 @@ const { t } = useI18n()
       <span class="font-serif text-[22px] italic text-navy rtl:font-ar-heading rtl:font-semibold rtl:not-italic">{{ project.soonTitle }}</span>
     </div>
 
-    <!-- Screenshot (placeholder until an image is set in content/projects.ts) -->
-    <div
+    <!-- Screenshot (placeholder until an image is set in content/projects.ts).
+         With a case study, the image is a second link to it, hidden from keyboard and screen readers (the title
+         link is the one they use). -->
+    <component
+      :is="caseStudyPath ? NuxtLink : 'div'"
       v-else
+      v-bind="caseStudyPath ? { to: caseStudyPath, tabindex: -1, 'aria-hidden': 'true' } : {}"
       class="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-[14px] border border-line bg-sand text-[13px] text-muted-2"
     >
       <picture v-if="project.image">
@@ -55,7 +63,7 @@ const { t } = useI18n()
         class="absolute start-3.5 top-3.5 rounded-full border border-line bg-white px-2.5 py-1 font-mono text-[11px] text-navy"
         :class="{ 'xl:start-2.5 xl:top-2.5 xl:px-2 xl:py-0.5 xl:text-[10px]': compact }"
       >{{ project.tag }}</span>
-    </div>
+    </component>
 
     <div class="mt-5 flex items-baseline justify-between gap-3">
       <component
@@ -63,10 +71,22 @@ const { t } = useI18n()
         class="font-serif text-[26px] font-medium leading-[1.3] text-navy"
         :class="{ 'xl:text-[22px]': compact }"
       >
-        {{ project.title }}
+        <NuxtLink
+          v-if="caseStudyPath"
+          :to="caseStudyPath"
+          class="rounded-sm text-navy hover:text-copper-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-copper"
+        >{{ project.title }}</NuxtLink>
+        <template v-else>{{ project.title }}</template>
       </component>
+      <NuxtLink
+        v-if="caseStudyPath"
+        :to="caseStudyPath"
+        tabindex="-1"
+        aria-hidden="true"
+        class="tap-target flex-none text-[13px] font-semibold"
+      >{{ t('caseStudy.cardLink') }} <span class="inline-block rtl:-scale-x-100">→</span></NuxtLink>
       <a
-        v-if="project.live"
+        v-else-if="project.live"
         :href="project.live"
         target="_blank"
         rel="noopener"

@@ -128,7 +128,15 @@ const copperButton =
             {{ service.related.title }}
           </h2>
           <p class="mt-3.5 text-muted">{{ service.related.text }}</p>
-          <a :href="service.related.link" target="_blank" rel="noopener" class="tap-target mt-[18px] inline-block font-semibold">
+          <!-- Site path → case study page (same tab); full URL → live site (new tab) -->
+          <NuxtLink
+            v-if="service.related.link.startsWith('/')"
+            :to="localePath(service.related.link)"
+            class="tap-target mt-[18px] inline-block font-semibold"
+          >
+            {{ t('service.viewCaseStudy') }} <span aria-hidden="true" class="inline-block rtl:-scale-x-100">→</span>
+          </NuxtLink>
+          <a v-else :href="service.related.link" target="_blank" rel="noopener" class="tap-target mt-[18px] inline-block font-semibold">
             {{ t('service.visitLive') }} <span aria-hidden="true" class="inline-block rtl:-scale-x-100">↗</span>
           </a>
         </div>

@@ -14,20 +14,45 @@ export function usePageSeo(key: SeoPageKey) {
   const site = useSiteConfig()
   const ogImage = computed(() => `${site.url.replace(/\/$/, '')}/og/${locale.value === 'ar' ? 'ar' : 'en'}/${key}.jpg`)
 
-  // Titles in content/seo already end with the name, so skip the "| Fatma Tawfeek" template.
-  useHead({ titleTemplate: null })
-  useSeoMeta({
+  useSeo({
     title: () => page.value.title,
     description: () => page.value.description,
-    ogTitle: () => page.value.title,
-    ogDescription: () => page.value.description,
-    ogImage: () => ogImage.value,
-    ogImageWidth: 1200,
-    ogImageHeight: 630,
-    ogImageType: 'image/jpeg',
-    ogImageAlt: () => page.value.title,
-    twitterCard: 'summary_large_image',
-    twitterImage: () => ogImage.value,
+    image: () => ogImage.value,
+    imageWidth: 1200,
+    imageHeight: 630,
+    imageAlt: () => page.value.title,
   })
   return page
+}
+
+interface SeoOptions {
+  title: () => string
+  description: () => string
+  /** Absolute URL of the link preview image (JPEG) */
+  image: () => string
+  imageWidth: number
+  imageHeight: number
+  imageAlt: () => string
+}
+
+/**
+ * Title, meta description and link preview tags. Used by usePageSeo, and directly by pages whose text lives in
+ * their own content file (case studies: content/case-studies/).
+ */
+export function useSeo(o: SeoOptions) {
+  // Titles already end with the name, so skip the "| Fatma Tawfeek" template.
+  useHead({ titleTemplate: null })
+  useSeoMeta({
+    title: o.title,
+    description: o.description,
+    ogTitle: o.title,
+    ogDescription: o.description,
+    ogImage: o.image,
+    ogImageWidth: o.imageWidth,
+    ogImageHeight: o.imageHeight,
+    ogImageType: 'image/jpeg',
+    ogImageAlt: o.imageAlt,
+    twitterCard: 'summary_large_image',
+    twitterImage: o.image,
+  })
 }

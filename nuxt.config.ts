@@ -1,4 +1,5 @@
 import type { UserConfig } from "vite";
+import { untranslatedArPaths } from "./content/case-studies";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
@@ -185,6 +186,11 @@ export default defineNuxtConfig({
     // (`fonts` option typed in types/nitro-fonts.d.ts)
     "/ar": { fonts: { preload: { Kufam: { subsets: ["arabic"] } } } },
     "/ar/**": { fonts: { preload: { Kufam: { subsets: ["arabic"] } } } },
+    // Case studies whose Arabic page still shows the English text (TODO(ar)): noindex, which also keeps them out
+    // of the sitemap. Goes away when `arReady: true` is set in content/case-studies/<slug>.ts.
+    ...Object.fromEntries(
+      untranslatedArPaths.map((path) => [path, { robots: "noindex, follow" }]),
+    ),
   },
 
   hooks: {

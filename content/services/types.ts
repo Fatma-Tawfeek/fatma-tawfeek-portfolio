@@ -25,6 +25,7 @@ export interface ServiceContent {
     label: string
     title: string
     text: string
+    /** External URL (opens the live site in a new tab), or a site path like '/projects/amberleaf' (case study, same tab) */
     link: string
     /** Image alt text, or placeholder text until a screenshot is set */
     placeholder: string
