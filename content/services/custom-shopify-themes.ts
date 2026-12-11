@@ -29,14 +29,24 @@ export default {
         { title: 'Launch', text: 'Final checks, speed test and launch — plus support after.' },
       ],
     },
-    related: {
-      label: 'selected work',
-      title: 'Amberleaf',
-      text: 'A botanical skincare concept store. I created the brand, designed every page and built the theme on Shopify’s Horizon: custom blocks and sections, a cart drawer with a free shipping bar and “Complete your routine” upsell, and product metafields, all editable in the theme editor.',
-      link: '/projects/amberleaf',
-      placeholder: 'Amberleaf home page hero with an amber Vitamin C serum bottle on a terracotta arch',
-      image: '/images/projects/amberleaf',
-    },
+    // Newest first
+    related: [
+      {
+        label: 'selected work',
+        title: 'Qamra',
+        text: 'A bilingual Arabic and English perfume concept store for Saudi Arabia. I created the brand, designed every page and built an Arabic-first, right-to-left theme on Shopify’s Horizon with a full English version: a gift box builder, a cart drawer with a moon-shaped free shipping bar, and scent family collections from metafields, all editable in the theme editor.',
+        link: '/projects/qamra',
+        placeholder: 'Qamra home page hero with perfume bottles under a full moon',
+        image: '/images/projects/qamra',
+      },
+      {
+        title: 'Amberleaf',
+        text: 'A botanical skincare concept store. I created the brand, designed every page and built the theme on Shopify’s Horizon: custom blocks and sections, a cart drawer with a free shipping bar and “Complete your routine” upsell, and product metafields, all editable in the theme editor.',
+        link: '/projects/amberleaf',
+        placeholder: 'Amberleaf home page hero with an amber Vitamin C serum bottle on a terracotta arch',
+        image: '/images/projects/amberleaf',
+      },
+    ],
     cta: { before: 'Ready for a theme that’s ', em: 'truly yours?' },
     schema: {
       name: 'Custom Shopify Theme Development',
@@ -72,14 +82,24 @@ export default {
         { title: 'إطلاق', text: 'مراجعة نهائية واختبار للسرعة ثم الإطلاق — مع دعم بعد التسليم.' },
       ],
     },
-    related: {
-      label: 'من أعمالي',
-      title: 'Amberleaf',
-      text: 'متجر نموذجي لعلامة عناية بالبشرة من مكونات نباتية. صمّمت هوية العلامة وكل صفحات المتجر، وبنيت الثيم على Horizon من شوبيفاي: بلوكات وأقسام مخصّصة، وسلة جانبية مع شريط للشحن المجاني واقتراحات «أكمل روتينك»، وحقول Metafields للمنتجات، وكل ذلك قابل للتعديل من محرر الثيم.',
-      link: '/projects/amberleaf',
-      placeholder: 'الواجهة الرئيسية لمتجر Amberleaf: عبوة سيروم فيتامين C بلون العنبر أمام قوس بلون التيراكوتا',
-      image: '/images/projects/amberleaf',
-    },
+    // Newest first
+    related: [
+      {
+        label: 'من أعمالي',
+        title: 'قمرا',
+        text: 'متجر نموذجي ثنائي اللغة (عربي وإنجليزي) لعلامة عطور في السعودية. صمّمت هوية العلامة وكل صفحات المتجر، وبنيت ثيمًا عربيًا أولًا من اليمين لليسار على Horizon من شوبيفاي مع نسخة إنجليزية كاملة: منشئ لصندوق الهدايا، وسلة جانبية يظهر فيها التقدّم نحو الشحن المجاني كقمر يكتمل، ومجموعات حسب عائلة العطر من حقول Metafields، وكل ذلك قابل للتعديل من محرر الثيم.',
+        link: '/projects/qamra',
+        placeholder: 'الواجهة الرئيسية لمتجر قمرا: عبوات عطر تحت قمر مكتمل',
+        image: '/images/projects/qamra',
+      },
+      {
+        title: 'Amberleaf',
+        text: 'متجر نموذجي لعلامة عناية بالبشرة من مكونات نباتية. صمّمت هوية العلامة وكل صفحات المتجر، وبنيت الثيم على Horizon من شوبيفاي: بلوكات وأقسام مخصّصة، وسلة جانبية مع شريط للشحن المجاني واقتراحات «أكمل روتينك»، وحقول Metafields للمنتجات، وكل ذلك قابل للتعديل من محرر الثيم.',
+        link: '/projects/amberleaf',
+        placeholder: 'الواجهة الرئيسية لمتجر Amberleaf: عبوة سيروم فيتامين C بلون العنبر أمام قوس بلون التيراكوتا',
+        image: '/images/projects/amberleaf',
+      },
+    ],
     cta: { before: 'جاهز لثيم يشبه علامتك ', em: 'فعلًا؟' },
     schema: {
       name: 'تصميم ثيم شوبيفاي مخصّص',

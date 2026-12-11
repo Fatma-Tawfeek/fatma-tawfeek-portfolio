@@ -65,6 +65,11 @@ export default {
     builtLabel: 'المميزات',
     builtTitle: 'ما الذي نفّذته',
     galleryTitle: 'لقطات من المتجر',
+    englishVersion: 'عرض النسخة الإنجليزية',
+    challengesLabel: 'التحديات',
+    challengesTitle: 'التحديات وكيف تعاملت معها',
+    playVideo: 'تشغيل العرض',
+    pauseVideo: 'إيقاف العرض مؤقتًا',
   },
   service: {
     breadcrumbLabel: 'مسار التنقل',

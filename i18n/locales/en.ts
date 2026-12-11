@@ -63,6 +63,11 @@ export default {
     builtLabel: 'features',
     builtTitle: 'What I built',
     galleryTitle: 'Screens',
+    englishVersion: 'View English version',
+    challengesLabel: 'challenges',
+    challengesTitle: 'Challenges and how I solved them',
+    playVideo: 'Play demo',
+    pauseVideo: 'Pause demo',
   },
   service: {
     breadcrumbLabel: 'Breadcrumb',

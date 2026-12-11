@@ -2,6 +2,7 @@
 // /projects/<slug> — case study page, one template for every project with `caseStudy: true`.
 // Content: content/case-studies/<slug>.ts. Same look as /projects and the service pages (no design file).
 import { caseStudies, isCaseStudy } from '~/content/case-studies'
+import type { CaseStudyEntry } from '~/content/case-studies/types'
 
 const route = useRoute()
 const slug = String(route.params.slug)
@@ -9,7 +10,7 @@ if (!isCaseStudy(slug)) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
-const entry = caseStudies[slug]
+const entry: CaseStudyEntry = caseStudies[slug]
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const site = useSiteConfig()
@@ -123,6 +124,21 @@ const metaRows = computed(() => [
           <span aria-hidden="true" class="inline-block rtl:-scale-x-100">↗</span>
           <span class="sr-only">{{ t('caseStudy.newTab') }}</span>
         </a>
+        <!-- Second link (e.g. the English version of an Arabic-first store): same style as "See my work" on the service pages -->
+        <a
+          v-if="entry.englishUrl"
+          :href="entry.englishUrl"
+          target="_blank"
+          rel="noopener"
+          :class="[
+            'inline-flex min-h-[52px] items-center gap-2 self-center border-b border-underline font-semibold text-navy hover:text-navy sm:self-auto',
+            focusRing,
+          ]"
+        >
+          {{ t('caseStudy.englishVersion') }}
+          <span aria-hidden="true" class="inline-block text-copper rtl:-scale-x-100">↗</span>
+          <span class="sr-only">{{ t('caseStudy.newTab') }}</span>
+        </a>
         <p v-if="study.password" class="text-center text-[14px] text-muted sm:text-start">
           {{ t('caseStudy.password') }}:
           <code dir="ltr" class="rounded-md border border-line-strong bg-sand px-2 py-0.5 font-mono text-[13px] text-navy">{{ study.password }}</code>
@@ -134,6 +150,8 @@ const metaRows = computed(() => [
         <ResponsivePicture
           :src="study.cover.src"
           :alt="study.cover.alt"
+          :width="study.cover.width"
+          :height="study.cover.height"
           :lang="textLang" :dir="textDir"
           sizes="(min-width: 1200px) 1072px, 100vw"
           eager
@@ -157,10 +175,27 @@ const metaRows = computed(() => [
       </div>
     </section>
 
+    <!-- ============ CHALLENGES (optional): same card style as "What I built" ============ -->
+    <section v-if="study.challenges?.length" class="border-b border-line" aria-labelledby="case-study-challenges">
+      <div class="wrap py-20 sm:py-[104px]">
+        <SectionLabel v-reveal>{{ t('caseStudy.challengesLabel') }}</SectionLabel>
+        <h2 id="case-study-challenges" v-reveal="1" :class="['mt-2.5', sectionTitle]">{{ t('caseStudy.challengesTitle') }}</h2>
+        <ol :lang="textLang" :dir="textDir" class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <li v-for="(challenge, i) in study.challenges" :key="i" v-reveal="i % 2" class="rounded-[14px] border border-line bg-white p-7">
+            <p aria-hidden="true" class="font-mono text-[12px] text-copper-text">{{ pad(i + 1) }}</p>
+            <h3 class="mt-2.5 font-semibold text-navy">{{ challenge.title }}</h3>
+            <p class="mt-2 text-muted">{{ challenge.text }}</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ============ GALLERY ============ -->
     <section class="wrap py-20 sm:py-[104px]" aria-labelledby="case-study-gallery">
       <h2 id="case-study-gallery" v-reveal :class="sectionTitle">{{ t('caseStudy.galleryTitle') }}</h2>
-      <ul class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <!-- Demo video (optional): first item of the screens -->
+      <CaseStudyVideo v-if="study.video" v-reveal :video="study.video" :lang="textLang" class="mt-10" />
+      <ul :class="['grid grid-cols-1 gap-6 lg:grid-cols-2', study.video ? 'mt-6' : 'mt-10']">
         <li
           v-for="(image, i) in study.gallery"
           :key="image.src"
@@ -171,6 +206,8 @@ const metaRows = computed(() => [
           <ResponsivePicture
             :src="image.src"
             :alt="image.alt"
+            :width="image.width"
+            :height="image.height"
             :lang="textLang" :dir="textDir"
             :sizes="image.wide ? '(min-width: 1200px) 1072px, 100vw' : '(min-width: 1200px) 524px, (min-width: 1024px) 50vw, 100vw'"
           />

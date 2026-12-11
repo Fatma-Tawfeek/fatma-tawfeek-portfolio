@@ -28,6 +28,8 @@
   Cache-Control: public, max-age=2592000
 /og/*
   Cache-Control: public, max-age=2592000
+/videos/*
+  Cache-Control: public, max-age=2592000
 /favicon.svg
   Cache-Control: public, max-age=2592000
 /favicon.ico

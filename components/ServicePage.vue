@@ -5,7 +5,12 @@
 import type { ServiceContent } from '~/content/services/types'
 import { links } from '~/content/site'
 
-defineProps<{ service: ServiceContent }>()
+const props = defineProps<{ service: ServiceContent }>()
+// One project or several: always a list here
+const related = computed(() => {
+  const r = props.service.related
+  return r ? (Array.isArray(r) ? r : [r]) : []
+})
 const { t } = useI18n()
 const localePath = useLocalePath()
 
@@ -96,49 +101,58 @@ const copperButton =
       </ol>
     </section>
 
-    <!-- ============ RELATED WORK (optional) ============ -->
-    <section v-if="service.related" class="border-y border-line bg-sand">
-      <div v-reveal class="wrap flex flex-col gap-8 py-20 sm:py-24 lg:flex-row lg:items-center lg:gap-14">
+    <!-- ============ RELATED WORK (optional): one row per project, image side alternating on wide screens ============ -->
+    <section v-if="related.length" class="border-y border-line bg-sand">
+      <div class="wrap py-20 sm:py-24">
         <div
-          class="relative flex aspect-[16/10] min-w-0 items-center justify-center overflow-hidden rounded-[14px] border border-line bg-white text-[13px] text-muted-2 lg:flex-[1_1_460px]"
+          v-for="(item, i) in related"
+          :key="item.link"
+          v-reveal
+          class="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-14"
+          :class="{ 'mt-16 border-t border-line pt-16 sm:mt-20 sm:pt-20': i > 0, 'lg:flex-row-reverse': i % 2 === 1 }"
         >
-          <picture v-if="service.related.image">
-            <source
-              :srcset="`${service.related.image}-800.webp 800w, ${service.related.image}.webp 1600w`"
-              sizes="(min-width: 1024px) 560px, 100vw"
-              type="image/webp"
-            />
-            <img
-              :src="`${service.related.image}.jpg`"
-              :srcset="`${service.related.image}-800.jpg 800w, ${service.related.image}.jpg 1600w`"
-              sizes="(min-width: 1024px) 560px, 100vw"
-              :alt="service.related.placeholder"
-              width="1600"
-              height="1000"
-              loading="lazy"
-              decoding="async"
-              class="absolute inset-0 size-full object-cover"
-            />
-          </picture>
-          <span v-else aria-hidden="true">[ {{ service.related.placeholder }} ]</span>
-        </div>
-        <div class="min-w-0 lg:flex-[1_1_360px]">
-          <SectionLabel>{{ service.related.label }}</SectionLabel>
-          <h2 class="mt-2.5 font-serif text-[clamp(30px,3.2vw,42px)] font-normal leading-[1.1] rtl:leading-[1.35]">
-            {{ service.related.title }}
-          </h2>
-          <p class="mt-3.5 text-muted">{{ service.related.text }}</p>
-          <!-- Site path → case study page (same tab); full URL → live site (new tab) -->
-          <NuxtLink
-            v-if="service.related.link.startsWith('/')"
-            :to="localePath(service.related.link)"
-            class="tap-target mt-[18px] inline-block font-semibold"
+          <div
+            class="relative flex aspect-[16/10] min-w-0 items-center justify-center overflow-hidden rounded-[14px] border border-line bg-white text-[13px] text-muted-2 lg:flex-[1_1_460px]"
           >
-            {{ t('service.viewCaseStudy') }} <span aria-hidden="true" class="inline-block rtl:-scale-x-100">→</span>
-          </NuxtLink>
-          <a v-else :href="service.related.link" target="_blank" rel="noopener" class="tap-target mt-[18px] inline-block font-semibold">
-            {{ t('service.visitLive') }} <span aria-hidden="true" class="inline-block rtl:-scale-x-100">↗</span>
-          </a>
+            <picture v-if="item.image">
+              <source
+                :srcset="`${item.image}-800.webp 800w, ${item.image}.webp 1600w`"
+                sizes="(min-width: 1024px) 560px, 100vw"
+                type="image/webp"
+              />
+              <img
+                :src="`${item.image}.jpg`"
+                :srcset="`${item.image}-800.jpg 800w, ${item.image}.jpg 1600w`"
+                sizes="(min-width: 1024px) 560px, 100vw"
+                :alt="item.placeholder"
+                width="1600"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 size-full object-cover"
+              />
+            </picture>
+            <span v-else aria-hidden="true">[ {{ item.placeholder }} ]</span>
+          </div>
+          <div class="min-w-0 lg:flex-[1_1_360px]">
+            <SectionLabel v-if="i === 0 && item.label">{{ item.label }}</SectionLabel>
+            <h2 :class="{ 'mt-2.5': i === 0 && item.label }" class="font-serif text-[clamp(30px,3.2vw,42px)] font-normal leading-[1.1] rtl:leading-[1.35]">
+              {{ item.title }}
+            </h2>
+            <p class="mt-3.5 text-muted">{{ item.text }}</p>
+            <!-- Site path → case study page (same tab); full URL → live site (new tab).
+                 Hidden project name: each link has its own name for screen readers when several projects are listed. -->
+            <NuxtLink
+              v-if="item.link.startsWith('/')"
+              :to="localePath(item.link)"
+              class="tap-target mt-[18px] inline-block font-semibold"
+            >
+              {{ t('service.viewCaseStudy') }}<span class="sr-only">: {{ item.title }}</span> <span aria-hidden="true" class="inline-block rtl:-scale-x-100">→</span>
+            </NuxtLink>
+            <a v-else :href="item.link" target="_blank" rel="noopener" class="tap-target mt-[18px] inline-block font-semibold">
+              {{ t('service.visitLive') }}<span class="sr-only">: {{ item.title }}</span> <span aria-hidden="true" class="inline-block rtl:-scale-x-100">↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

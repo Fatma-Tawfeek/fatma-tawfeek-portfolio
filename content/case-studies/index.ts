@@ -4,8 +4,10 @@
 // `caseStudy: true` on the project in content/projects.ts so its card links to the page.
 import type { CaseStudyEntry } from './types'
 import amberleaf from './amberleaf'
+import qamra from './qamra'
 
 export const caseStudies = {
+  qamra,
   amberleaf,
 } satisfies Record<string, CaseStudyEntry>
 

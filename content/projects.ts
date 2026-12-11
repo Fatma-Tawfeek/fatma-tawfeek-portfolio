@@ -45,6 +45,26 @@ export interface Project extends ProjectText {
 
 export const projects: Project[] = [
   {
+    slug: "qamra",
+    title: "Qamra",
+    type: "shopify",
+    tag: "Shopify · Horizon",
+    live: "https://qamra-tcx2oadb.myshopify.com",
+    image: true,
+    alt: "Qamra home page hero with perfume bottles under a full moon",
+    description:
+      "A bilingual Arabic and English perfume store for Saudi Arabia, designed and built on Shopify’s Horizon theme.",
+    stack: "Shopify · Liquid · Horizon · RTL",
+    featured: true,
+    caseStudy: true,
+    ar: {
+      title: "قمرا",
+      alt: "الواجهة الرئيسية لمتجر قمرا: عبوات عطر تحت قمر مكتمل",
+      description:
+        "متجر عطور ثنائي اللغة (عربي وإنجليزي) للسوق السعودي، صمّمته وبنيته على ثيم Horizon من شوبيفاي.",
+    },
+  },
+  {
     slug: "amberleaf",
     title: "Amberleaf",
     type: "shopify",
@@ -61,25 +81,6 @@ export const projects: Project[] = [
       alt: "الواجهة الرئيسية لمتجر Amberleaf: عبوة سيروم فيتامين C بلون العنبر أمام قوس بلون التيراكوتا",
       description:
         "متجر لمستحضرات العناية بالبشرة من مكونات نباتية، صمّمته وبنيته على ثيم Horizon من شوبيفاي.",
-    },
-  },
-  {
-    slug: "arabic-shopify-store",
-    title: "Arabic Shopify Store",
-    type: "shopify",
-    tag: "Shopify",
-    soon: true,
-    soonTitle: "Shopify store in progress",
-    note: "Coming soon",
-    description:
-      "A bilingual Arabic/English Shopify theme with custom sections — currently in progress.",
-    stack: "Liquid · Online Store 2.0 · RTL",
-    ar: {
-      title: "متجر شوبيفاي عربي",
-      note: "قريبًا",
-      soonTitle: "متجر شوبيفاي قيد التنفيذ",
-      description:
-        "ثيم شوبيفاي ثنائي اللغة (عربي/إنجليزي) بأقسام مخصّصة — العمل عليه جارٍ حاليًا.",
     },
   },
   {
@@ -132,7 +133,6 @@ export const projects: Project[] = [
     description:
       "Multi-page site for an environmental consultancy in the Philippines, covering 12+ services.",
     stack: "Nuxt.js · Tailwind CSS",
-    featured: true,
     ar: {
       alt: "الصفحة الرئيسية لموقع إنفي كوم: بانر دراسات الأثر البيئي مع صور الفريق في مواقع المشاريع",
       title: "إنفي كوم",
