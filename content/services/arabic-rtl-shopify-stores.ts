@@ -29,6 +29,15 @@ export default {
         { title: 'Launch', text: 'Final checks, speed test, and launch — plus support after.' },
       ],
     },
+    // Design shows Al-Habib Factory here (removed by owner); Qamra added by owner. Facts from content/case-studies/qamra.ts.
+    related: {
+      label: 'rtl experience',
+      title: 'Qamra',
+      text: 'A bilingual Arabic and English perfume concept store for Saudi Arabia. I built an Arabic-first, right-to-left theme on Shopify’s Horizon with a full English version: layouts use logical CSS properties so the direction flips between languages, about 250 theme strings and all store content are translated through Shopify’s Translations API, and the header language switch keeps visitors on the same page.',
+      link: '/projects/qamra',
+      placeholder: 'Qamra home page hero with perfume bottles under a full moon',
+      image: '/images/projects/qamra',
+    },
     cta: { before: 'Ready to launch your ', em: 'Arabic store?' },
     schema: {
       name: 'Arabic & RTL Shopify Store Development',
@@ -64,6 +73,14 @@ export default {
         { title: 'تنفيذ', text: 'متجرك يُبنى على نسخة معاينة خاصة تتابعه منها أولًا بأول.' },
         { title: 'إطلاق', text: 'مراجعة نهائية واختبار للسرعة ثم الإطلاق — مع دعم بعد التسليم.' },
       ],
+    },
+    related: {
+      label: 'خبرة في التصميم من اليمين لليسار',
+      title: 'قمرا',
+      text: 'متجر نموذجي ثنائي اللغة (عربي وإنجليزي) لعلامة عطور في السعودية. بنيت ثيمًا عربيًا أولًا من اليمين لليسار على Horizon من شوبيفاي مع نسخة إنجليزية كاملة: التصميم مبني بخصائص CSS المنطقية فيتبدّل الاتجاه تلقائيًا بين اللغتين، وترجمت نحو 250 نصًا من نصوص الثيم وكل محتوى المتجر عبر Translations API من شوبيفاي، وزر تبديل اللغة في رأس الصفحة يُبقي الزائر في الصفحة نفسها.',
+      link: '/projects/qamra',
+      placeholder: 'الواجهة الرئيسية لمتجر قمرا: عبوات عطر تحت قمر مكتمل',
+      image: '/images/projects/qamra',
     },
     cta: { before: 'جاهز لإطلاق ', em: 'متجرك العربي؟' },
     schema: {
