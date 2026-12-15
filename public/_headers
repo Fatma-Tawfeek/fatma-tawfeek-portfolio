@@ -36,3 +36,7 @@
   Cache-Control: public, max-age=2592000
 /apple-touch-icon.png
   Cache-Control: public, max-age=2592000
+
+# The CV has a phone number: keep it out of search results (not blocked in robots.txt, so crawlers can see this)
+/cv/*
+  X-Robots-Tag: noindex

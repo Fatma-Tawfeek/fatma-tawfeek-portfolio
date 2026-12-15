@@ -53,12 +53,13 @@ const { t } = useI18n()
           {{ t('home.hero.viewWork') }}
           <span aria-hidden="true" class="inline-block text-copper-light rtl:-scale-x-100">→</span>
         </a>
-        <!-- Hidden until the CV exists: put the PDF in public/ (e.g. public/fatma-tawfeek-cv.pdf) and set links.cv in content/site.ts -->
+        <!-- CV: the design has `download`; the owner chose to open the PDF in a new tab instead. Same English PDF on /ar. -->
         <a
-          v-if="links.cv"
           :href="links.cv"
-          download
-          class="inline-flex min-h-[52px] items-center justify-center gap-2 self-center border-b border-underline font-semibold text-navy hover:text-navy sm:self-auto"
+          target="_blank"
+          rel="noopener"
+          :aria-label="t('home.hero.downloadCvLabel')"
+          class="inline-flex min-h-[52px] items-center justify-center gap-2 self-center border-b border-underline font-semibold text-navy outline-none hover:text-navy focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-copper sm:self-auto"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0622C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />

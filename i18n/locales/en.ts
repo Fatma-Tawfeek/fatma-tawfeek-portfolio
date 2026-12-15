@@ -24,6 +24,8 @@ export default {
   footer: {
     contactLinks: 'Contact links',
     email: 'Email',
+    cv: 'CV',
+    cvLabel: 'CV (PDF, opens in a new tab)',
     privacy: 'Privacy',
     backToTop: 'Back to top',
   },
@@ -109,6 +111,7 @@ export default {
         'I’m Fatma — a frontend developer working with Vue & Nuxt, with a strong understanding of Shopify and e-commerce. Based in Cairo, working remotely.',
       viewWork: 'View my work',
       downloadCv: 'Download CV',
+      downloadCvLabel: 'Download CV (PDF, opens in a new tab)',
       stack: 'Vue · Nuxt · React · Next.js · Shopify · Liquid',
       status: 'Open to roles & freelance projects',
     },

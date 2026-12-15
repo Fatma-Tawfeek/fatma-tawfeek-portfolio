@@ -116,6 +116,11 @@ export default defineNuxtConfig({
     sitemaps: false,
   },
 
+  // The CV keeps its exact file name (underscores, capitals), which the link checker flags on every page
+  linkChecker: {
+    excludeLinks: ["/cv/**"],
+  },
+
   // Link preview images are pre-made files (public/og/, `npm run og`), so the OG image generator isn't used
   ogImage: {
     enabled: false,

@@ -26,6 +26,8 @@ export default {
   footer: {
     contactLinks: 'روابط التواصل',
     email: 'البريد',
+    cv: 'السيرة الذاتية',
+    cvLabel: 'السيرة الذاتية (بالإنجليزية، PDF، تفتح في نافذة جديدة)',
     privacy: 'الخصوصية',
     backToTop: 'العودة للأعلى',
   },
@@ -110,7 +112,8 @@ export default {
       intro:
         'أنا فاطمة، مطوّرة واجهات أمامية أعمل بـ Vue وNuxt، ولديّ فهم قوي لشوبيفاي والتجارة الإلكترونية. من القاهرة، وأعمل عن بُعد.',
       viewWork: 'شاهد أعمالي',
-      downloadCv: 'تحميل السيرة الذاتية',
+      downloadCv: 'تحميل السيرة الذاتية (بالإنجليزية)', // design: 'تحميل السيرة الذاتية'; owner added (بالإنجليزية) because the CV is in English
+      downloadCvLabel: 'تحميل السيرة الذاتية (بالإنجليزية، PDF، تفتح في نافذة جديدة)',
       stack: 'Vue · Nuxt · React · Next.js · Shopify · Liquid',
       status: 'متاحة لوظائف ومشاريع فريلانس',
     },

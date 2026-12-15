@@ -11,6 +11,8 @@ const footerLinks = computed(() => [
   { href: links.linkedin, label: 'LinkedIn' },
   { href: links.github, label: 'GitHub' },
   { href: links.upwork, label: 'Upwork' },
+  // CV: not in the design footer (owner addition). Opens the PDF in a new tab.
+  { href: links.cv, label: t('footer.cv'), ariaLabel: t('footer.cvLabel'), newTab: true },
 ])
 </script>
 
@@ -27,7 +29,13 @@ const footerLinks = computed(() => [
     <nav :aria-label="t('footer.contactLinks')" class="flex flex-wrap items-center gap-x-5 gap-y-1.5 sm:gap-x-3.5">
       <template v-for="(link, i) in footerLinks" :key="link.href">
         <span v-if="i > 0" aria-hidden="true" class="hidden text-[20px] leading-none text-dot sm:inline">·</span>
-        <a :href="link.href" class="inline-flex min-h-[44px] items-center gap-1 font-semibold text-navy hover:text-navy">
+        <a
+          :href="link.href"
+          :target="link.newTab ? '_blank' : undefined"
+          :rel="link.newTab ? 'noopener' : undefined"
+          :aria-label="link.ariaLabel"
+          class="inline-flex min-h-[44px] items-center gap-1 font-semibold text-navy outline-none hover:text-navy focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+        >
           <span class="border-b border-underline pb-px">{{ link.label }}</span>
           <span aria-hidden="true" class="inline-block text-[12px] text-copper rtl:-scale-x-100">↗</span>
         </a>

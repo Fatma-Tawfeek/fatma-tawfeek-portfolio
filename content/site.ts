@@ -6,6 +6,6 @@ export const links = {
   github: 'https://github.com/Fatma-Tawfeek',
   upwork: 'https://www.upwork.com/freelancers/~0176df8b7ba8a1aef9',
   whatsapp: 'https://wa.me/201017387318',
-  // CV PDF in public/, e.g. '/fatma-tawfeek-cv.pdf'. Empty = the hero's "Download CV" button is hidden.
-  cv: '' as string,
+  // CV PDF in public/cv/ (kept out of search results by public/_headers). Used by the hero button and the footer.
+  cv: '/cv/Fatma_Tawfeek_Frontend_Shopify_Developer.pdf',
 } as const
