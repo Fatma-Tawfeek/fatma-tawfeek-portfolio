@@ -1,4 +1,4 @@
-// "// experience" rows — copied from design/MinimalNavy.dc.html. Do not edit dates/titles without the owner.
+// "// experience" rows on the home page. Dates and titles are factual: don't change them without checking.
 export interface ExperienceItem {
   dates: string
   role: string

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// "// skills" band from design/MinimalNavy.dc.html. Rows stack on mobile.
+// "// skills" band on the home page. Rows stack on mobile.
 import skills from '~/content/home/skills'
 
 const { t } = useI18n()

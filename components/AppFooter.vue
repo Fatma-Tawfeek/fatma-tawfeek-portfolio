@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Footer from design/MinimalNavy.dc.html (identical on every page).
+// Site footer (identical on every page).
 import { links } from '~/content/site'
 
 const { t } = useI18n()

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// "// services" list from design/MinimalNavy.dc.html. Each row links to its service page.
+// "// services" list on the home page. Each row links to its service page.
 import { serviceSlugs } from '~/content/services'
 
 const { t } = useI18n()

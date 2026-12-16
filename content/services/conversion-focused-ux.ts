@@ -1,4 +1,4 @@
-// design/ServiceUX.dc.html
+// Conversion-focused UX service page
 import type { ServiceEntry } from './types'
 
 export default {

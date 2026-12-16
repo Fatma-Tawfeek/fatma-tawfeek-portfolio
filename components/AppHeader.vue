@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Header from design/MinimalNavy.dc.html (EN) and design/HeroMinimalAR.dc.html (AR).
+// Site header (English and Arabic).
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
@@ -93,7 +93,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       </button>
     </div>
 
-    <!-- Mobile/tablet menu (< 1024px). Not in the desktop-only design; uses the same tokens. -->
+    <!-- Mobile/tablet menu (< 1024px). Uses the same design tokens as the desktop header. -->
     <div v-show="menuOpen" id="mobile-menu" class="basis-full lg:hidden">
       <nav :aria-label="t('nav.label')" class="flex flex-col border-t border-line">
         <NuxtLink

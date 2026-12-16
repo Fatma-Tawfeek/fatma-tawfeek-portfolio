@@ -1,5 +1,5 @@
 // All projects — used by /projects (every project) and the home page "Selected work" (featured: true).
-// Sources: design/Projects.dc.html, design/MinimalNavy.dc.html and the old portfolio repo
+// Text partly carried over from the old portfolio repo
 // (github.com/Fatma-Tawfeek/my-portfolio: i18n/locales/en.json + ar.json, components/ProjectSection.vue).
 //
 // To add a project: copy one of the objects below, fill it in, and save.

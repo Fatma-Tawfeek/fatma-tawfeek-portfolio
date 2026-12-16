@@ -1,4 +1,4 @@
-// design/ServiceVueNuxt.dc.html
+// Vue & Nuxt development service page
 import type { ServiceEntry } from './types'
 
 export default {

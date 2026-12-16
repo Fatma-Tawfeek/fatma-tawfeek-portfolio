@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Project card shared by the home "Selected work" grid and /projects (design/Projects.dc.html).
+// Project card shared by the home "Selected work" grid and /projects.
 import { NuxtLink } from '#components'
 import { projectImage, type Project } from '~/content/projects'
 

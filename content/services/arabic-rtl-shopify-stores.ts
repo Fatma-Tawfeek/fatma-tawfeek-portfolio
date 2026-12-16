@@ -1,4 +1,4 @@
-// design/ServiceRTL.dc.html — stays in English too (international brands entering the Gulf).
+// Arabic & RTL Shopify stores service page. Stays in English too (international brands entering the Gulf).
 import type { ServiceEntry } from './types'
 
 export default {

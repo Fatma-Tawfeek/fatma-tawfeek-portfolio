@@ -1,4 +1,4 @@
-// Facts for the home page JSON-LD (Person + ProfessionalService), see CLAUDE.md "SEO → Technical".
+// Facts for the home page JSON-LD (Person + ProfessionalService).
 // Only facts already on the site: name, title, Cairo/remote, contact links. No prices.
 import { links } from './site'
 

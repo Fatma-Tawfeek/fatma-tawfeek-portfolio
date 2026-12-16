@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss'
 import plugin from 'tailwindcss/plugin'
 
-// Design tokens from CLAUDE.md / design/*.dc.html
+// Design tokens: colours, gradients, fonts and breakpoints
 const gradients = {
   // Copper button
   copper: 'linear-gradient(135deg,#8E4A1E 0%,#B0622C 50%,#E29A62 82%,#C98552 100%)',
@@ -30,7 +30,7 @@ export default <Partial<Config>>{
   ],
   theme: {
     screens: {
-      // mobile < 640, tablet < 1024 (CLAUDE.md "Responsive")
+      // mobile < 640, tablet < 1024
       sm: '640px',
       md: '768px',
       lg: '1024px',

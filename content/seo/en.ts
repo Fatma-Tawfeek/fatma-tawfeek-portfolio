@@ -1,6 +1,4 @@
 // English page titles and meta descriptions (global clients).
-// Service-page entries are copied from the <head> of design/Service*.dc.html.
-// Home, Projects and Arabic & RTL were written from each page's hero text (approved by owner).
 import type { PageSeo } from './types'
 
 export default {

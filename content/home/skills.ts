@@ -1,4 +1,4 @@
-// "// skills" rows — copied from design/MinimalNavy.dc.html.
+// "// skills" rows on the home page.
 export interface SkillGroup {
   title: string
   items: string[]

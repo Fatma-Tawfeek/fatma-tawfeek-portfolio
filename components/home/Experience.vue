@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// "// experience" from design/MinimalNavy.dc.html. Rows stack on mobile.
+// "// experience" section on the home page. Rows stack on mobile.
 import experience from '~/content/home/experience'
 
 const { t } = useI18n()

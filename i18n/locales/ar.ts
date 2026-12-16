@@ -1,4 +1,4 @@
-// UI strings (Arabic). Header, hero, marquee and WhatsApp copy come from design/HeroMinimalAR.dc.html.
+// UI strings (Arabic).
 // The rest is Arabic marketing copy written for Gulf and Egyptian clients (not literal translations), based only on
 // the facts in the English text. Owner: please review.
 export default {

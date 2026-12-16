@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Hero from design/MinimalNavy.dc.html (EN) and design/HeroMinimalAR.dc.html (AR).
+// Home page hero (English and Arabic).
 import { links } from '~/content/site'
 
 const { t } = useI18n()

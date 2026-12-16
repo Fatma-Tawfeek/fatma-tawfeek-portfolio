@@ -1,4 +1,4 @@
-// design/ServiceSpeed.dc.html
+// Shopify speed optimization service page
 import type { ServiceEntry } from './types'
 
 export default {

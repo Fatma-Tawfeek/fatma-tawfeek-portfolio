@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Contact form (design/MinimalNavy.dc.html) posting to Web3Forms.
+// Contact form posting to Web3Forms.
 // The access key comes from NUXT_PUBLIC_WEB3FORMS_KEY (.env), never hard-coded.
 import { links } from '~/content/site'
 

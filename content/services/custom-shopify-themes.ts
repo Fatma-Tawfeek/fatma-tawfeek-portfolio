@@ -1,4 +1,4 @@
-// design/ServiceThemes.dc.html
+// Custom Shopify themes service page
 import type { ServiceEntry } from './types'
 
 export default {

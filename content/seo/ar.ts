@@ -1,5 +1,5 @@
-// DRAFT — Arabic page titles and meta descriptions (Gulf & Arab clients). Owner review needed before step 8.
-// Written for Arabic search, not translated from English. Target keywords (CLAUDE.md):
+// Arabic page titles and meta descriptions (Gulf & Arab clients).
+// Written for Arabic search, not translated from English. Target keywords:
 //   "مطور شوبيفاي", "تصميم متجر شوبيفاي", "متجر شوبيفاي عربي", "مطور شوبيفاي السعودية"
 // Note: people search the masculine "مطور شوبيفاي"; Fatma is "مطوّرة". Titles use "مطوّرة",
 // and the exact search phrase appears naturally in the home description ("تبحث عن مطور شوبيفاي…").

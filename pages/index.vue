@@ -1,11 +1,11 @@
 <script setup lang="ts">
-// Home page — design/MinimalNavy.dc.html
+// Home page
 import { links } from '~/content/site'
 import { areaServed, knowsAbout, sameAs, schemaText } from '~/content/schema'
 
 usePageSeo('home')
 
-// JSON-LD: Person + ProfessionalService (CLAUDE.md "SEO → Technical"). Text follows the page language.
+// JSON-LD: Person + ProfessionalService. Text follows the page language.
 const { locale } = useI18n()
 const site = useSiteConfig()
 const text = computed(() => schemaText[locale.value as 'en' | 'ar'] ?? schemaText.en)

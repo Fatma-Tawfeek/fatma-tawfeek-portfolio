@@ -1,4 +1,4 @@
-// /llms.txt — short plain-text summary for AI assistants (AEO / GEO, see CLAUDE.md).
+// /llms.txt — short plain-text summary for AI assistants (AEO / GEO).
 // Built from the same content files as the site, so it stays in sync. Prerendered by `nuxt generate`.
 import { links } from '~/content/site'
 import { servicePages, serviceSlugs } from '~/content/services'

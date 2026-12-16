@@ -93,7 +93,7 @@ export default defineNuxtConfig({
     ],
   },
 
-  // robots.txt: allow all crawlers, and name the search and AI crawlers explicitly (AEO / GEO, see CLAUDE.md)
+  // robots.txt: allow all crawlers, and name the search and AI crawlers explicitly (AEO / GEO)
   robots: {
     groups: [
       {

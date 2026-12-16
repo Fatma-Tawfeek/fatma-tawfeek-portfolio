@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Navy services band from design/MinimalNavy.dc.html.
+// Navy services band on the home page.
 // As in the design, the row moves with page scroll: translateX(-120px - scrollY * 0.45).
 // In RTL it moves the other way. Static when the user prefers reduced motion.
 const { t, tm, rt, locale } = useI18n()

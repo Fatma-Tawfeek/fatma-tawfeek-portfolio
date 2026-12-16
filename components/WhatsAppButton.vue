@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Floating WhatsApp button from design/MinimalNavy.dc.html.
+// Floating WhatsApp button.
 // Bottom-right in LTR, bottom-left in RTL (logical `end-6`).
 import { links } from '~/content/site'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Shared layout for every service page (design/Service*.dc.html):
+// Shared layout for every service page:
 // breadcrumb → hero + tags → "what's included" (6 cards) → process (4 steps) → optional related work → navy CTA band.
 // Content comes from content/services/<slug>.ts.
 import type { ServiceContent } from '~/content/services/types'

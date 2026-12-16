@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// "// selected work" from design/MinimalNavy.dc.html.
+// "// selected work" section on the home page.
 import type { Project } from '~/content/projects'
 
 const { t } = useI18n()

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// /projects — design/Projects.dc.html. Project data lives in content/projects.ts.
+// /projects — all projects with filter chips. Project data lives in content/projects.ts.
 import type { Project, ProjectType } from '~/content/projects'
 
 usePageSeo('projects')

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // /projects/<slug> — case study page, one template for every project with `caseStudy: true`.
-// Content: content/case-studies/<slug>.ts. Same look as /projects and the service pages (no design file).
+// Content: content/case-studies/<slug>.ts. Same look as /projects and the service pages.
 import { caseStudies, isCaseStudy } from '~/content/case-studies'
 import type { CaseStudyEntry } from '~/content/case-studies/types'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 2px copper page-loading bar (same look as the design's scroll-progress bar in design/MinimalNavy.dc.html).
+// 2px copper page-loading bar at the top of the page.
 // Shows only when moving to another page takes longer than 200ms; fills from the start edge (right in RTL).
 const { progress, isLoading } = useLoadingIndicator({ throttle: 200, duration: 2000 })
 </script>

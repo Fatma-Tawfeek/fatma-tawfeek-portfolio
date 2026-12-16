@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// /privacy and /ar/privacy — text in content/privacy.ts (no design file: same style as /projects).
+// /privacy and /ar/privacy — text in content/privacy.ts. Same style as /projects.
 import { privacyContent, privacyEmail, updated } from '~/content/privacy'
 
 usePageSeo('privacy')

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// "// let's talk" band from design/MinimalNavy.dc.html. Text above, form below on mobile.
+// "// let's talk" band on the home page. Text above, form below on mobile.
 import { links } from '~/content/site'
 
 const { t } = useI18n()
